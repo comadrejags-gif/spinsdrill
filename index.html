@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spins Drill – Prototipo</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Pantalla de inicio -->
+    <div id="home-screen">
+        <header>
+            <img src="logo.png" alt="Spins Drill" id="logo">
+            <h1>Spins Drill</h1>
+        </header>
+        <div id="stats-summary">
+            <!-- Aquí se cargarán las estadísticas con JS -->
+        </div>
+        <button id="start-practice">Iniciar práctica</button>
+    </div>
+
+    <!-- Pantalla de práctica (oculta inicialmente) -->
+    <div id="practice-screen" class="hidden">
+        <div id="app">
+            <header>
+                <h1>Spins Drill</h1>
+                <p>Entrenador preflop</p>
+            </header>
+
+            <div id="table">
+                <!-- Los asientos se generan dinámicamente con JS -->
+            </div>
+
+            <div id="timer">15</div>
+
+            <div id="actions">
+                <button data-action="fold">Fold</button>
+                <button data-action="call">Call</button>
+                <button data-action="raise">Raise</button>
+                <button data-action="allin">All-in</button>
+            </div>
+
+            <div id="feedback"></div>
+        </div>
+        <!-- Modal para elegir cantidad de raise -->
+        <div id="raise-modal" class="modal hidden">
+            <div class="modal-content">
+                <h3>Elige tu raise</h3>
+                <button data-raise="2bb">2bb</button>
+                <button data-raise="3bb">3bb</button>
+                <button data-raise="allin">All‑in</button>
+                <button id="cancel-raise">Cancelar</button>
+            </div>
+        </div>
+        <!-- Añadimos el botón para terminar -->
+        <button id="end-practice">Terminar práctica</button>
+    </div>
+
+    <script src="scenarios.js"></script>
+    <script src="filters.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
