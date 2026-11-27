@@ -4,11 +4,348 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Spins Drill – Landing (en construcción)</title>
+    <title>Spins Drill – Entrena tu preflop, gana más en tus Spins</title>
+    <meta name="description"
+        content="Entrena tus decisiones preflop en Spins y Expressos. 5 minutos al día, sin riesgo. Prueba 5 manos gratis sin registro.">
+
+    <link rel="stylesheet" href="landing.css">
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 </head>
 
 <body>
-    <p>Landing en construcción. La app está en <a href="../app/index.html">/app</a>.</p>
+
+    <!-- BANNER DE COOKIES (GDPR) -->
+    <div id="cookie-banner" class="cookie-banner hidden">
+        <div class="cookie-content">
+            <p data-i18n="cookies.text">Usamos cookies para mejorar tu experiencia y analizar el tráfico. Al continuar,
+                aceptas nuestra política de cookies.</p>
+            <div class="cookie-buttons">
+                <button id="cookie-accept" class="btn btn-primary" data-i18n="cookies.accept">Aceptar</button>
+                <button id="cookie-reject" class="btn btn-secondary" data-i18n="cookies.reject">Rechazar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <header class="site-header">
+        <div class="container header-container">
+            <a href="/" class="logo">
+                <img src="../assets/logo.png" alt="Spins Drill" height="40">
+            </a>
+
+            <div class="header-actions">
+                <div class="lang-switcher">
+                    <button data-lang="es" class="lang-btn">ES</button>
+                    <span class="lang-sep">|</span>
+                    <button data-lang="en" class="lang-btn">EN</button>
+                </div>
+                <a href="/app" class="btn btn-text" data-i18n="header.login">Entrar</a>
+                <a href="#demo" class="btn btn-primary" data-i18n="header.cta">Probar gratis</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="container hero-container">
+            <div class="badge" data-i18n="hero.badge">🔒 100% entrenamiento. Cero apuestas.</div>
+
+            <!-- Placeholder de la Mascota -->
+            <div class="mascot-container">
+                <img src="../assets/mascot-placeholder.png" alt="Mascota Spins Drill" class="mascot-img">
+            </div>
+
+            <h1 data-i18n="hero.title">Entrena tus decisiones preflop. Gana más en tus Spins reales.</h1>
+
+            <p class="hero-subtitle" data-i18n="hero.subtitle">
+                Cada decisión que dominas aquí es dinero que dejas de regalar en las mesas. 5 minutos al día. Sin mesas,
+                sin riesgo, sin excusas.
+            </p>
+
+            <div class="hero-ctas">
+                <a href="#demo" class="btn btn-primary btn-large" data-i18n="hero.cta_primary">Probar 5 manos gratis</a>
+                <a href="/app" class="btn btn-secondary btn-large" data-i18n="hero.cta_secondary">Ya soy suscriptor</a>
+            </div>
+
+            <p class="hero-subtext" data-i18n="hero.cta_subtext">Sin tarjeta. Sin registro. Sin trampa.</p>
+        </div>
+    </section>
+
+    <!-- SECCIÓN DEMO -->
+    <section id="demo" class="demo-section">
+        <div class="container demo-container">
+            <h2 data-i18n="demo.title">Pruébalo tú mismo</h2>
+            <p class="demo-subtitle" data-i18n="demo.subtitle">Responde 5 manos reales. Sin registrarte. Sin
+                consecuencias.</p>
+
+            <!-- Contenedor de la mesa -->
+            <div id="demo-table-wrapper">
+                <!-- Mesa -->
+                <div id="demo-table-container"></div>
+
+                <!-- Botón para detener -->
+                <button id="demo-stop-btn" class="hidden"
+                    style="position:absolute; top: 20px; right: 20px; z-index: 20; background: rgba(0,0,0,0.6); border: 1px solid #475569; color: white; padding: 10px 16px; border-radius: 30px; cursor: pointer; font-weight: bold; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">
+                    ✕
+                </button>
+
+                <!-- Overlay inicial (Comenzar) -->
+                <div id="demo-start-overlay"
+                    style="position:absolute; top:0; left:0; width:100%; height:100%; background:rgba(10,15,30,0.8); display:flex; align-items:center; justify-content:center; border-radius:50%; z-index:15;">
+                    <button id="demo-start-btn" class="btn btn-primary btn-large">Comenzar prueba</button>
+                </div>
+
+                <div id="demo-timer" class="hidden">15</div>
+                <div id="demo-actions" class="hidden">
+                    <button data-action="fold">Fold</button>
+                    <button data-action="call">Call</button>
+                    <button data-action="raise">Raise X2</button>
+                    <button data-action="raise">Raise X3</button>
+                    <button data-action="allin">All-in</button>
+                </div>
+
+                <!-- ▼▼▼ AQUÍ ESTÁ EL CAMBIO: OVERLAY DE RESULTADO AHORA DENTRO DE LA MESA ▼▼▼ -->
+                <div id="demo-result-overlay" class="hidden">
+                    <div class="result-card">
+                        <h3 id="demo-result-title">Has acertado X de 5</h3>
+                        <p data-i18n="demo.result_subtitle">¿Quieres seguir entrenando con más de 200 escenarios?</p>
+                        <div class="result-ctas">
+                            <a href="/app" class="btn btn-primary" data-i18n="demo.result_cta_register">Registrarme
+                                gratis</a>
+                            <a href="/app" class="btn btn-secondary" data-i18n="demo.result_cta_subscribe">Suscribirme
+                                por 10€/mes</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- ▲▲▲ FIN DEL CAMBIO ▲▲▲ -->
+
+            </div>
+
+            <!-- Feedback de la demo (FUERA de la mesa, para que no se superponga) -->
+            <div id="demo-feedback"></div>
+        </div>
+    </section>
+    <!-- ========================================== -->
+    <!-- CÓMO FUNCIONA                              -->
+    <!-- ========================================== -->
+    <section class="how-section">
+        <div class="container text-center">
+            <h2 data-i18n="how.title">Cómo funciona</h2>
+            <div class="how-grid">
+                <div class="how-card">
+                    <div class="how-icon">🎯</div>
+                    <h3 data-i18n="how.step1_title">1. Prueba 5 manos gratis</h3>
+                    <p data-i18n="how.step1_text">Sin tarjeta. Sin registro. Tal cual.</p>
+                </div>
+                <div class="how-card">
+                    <div class="how-icon">🔥</div>
+                    <h3 data-i18n="how.step2_title">2. Suscríbete por 10€/mes o 99€/año</h3>
+                    <p data-i18n="how.step2_text">Cancela cuando quieras. Sin trampa. 7 días gratis al empezar.</p>
+                </div>
+                <div class="how-card">
+                    <div class="how-icon">🏆</div>
+                    <h3 data-i18n="how.step3_title">3. Entrena 5 minutos al día</h3>
+                    <p data-i18n="how.step3_text">Sube de racha. Gana insignias. Compite en el freeroll mensual de
+                        suscriptores.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- FEATURES GRID                              -->
+    <!-- ========================================== -->
+    <section class="features-section">
+        <div class="container">
+            <h2 class="text-center" data-i18n="features.title">Todo lo que necesitas para mejorar</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🔥</div>
+                    <h3 data-i18n="features.f1_title">Racha diaria</h3>
+                    <p data-i18n="features.f1_text">Como Duolingo. 5 minutos hoy, hábito mañana.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🏆</div>
+                    <h3 data-i18n="features.f2_title">Insignias y medallas</h3>
+                    <p data-i18n="features.f2_text">Reconoce tu progreso real, no tu tiempo.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3 data-i18n="features.f3_title">Stats por posición y stack</h3>
+                    <p data-i18n="features.f3_text">Descubre dónde pierdes dinero.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3 data-i18n="features.f4_title">Freeroll mensual</h3>
+                    <p data-i18n="features.f4_text">El 10% de los ingresos de la escuela vuelve a los suscriptores.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌍</div>
+                    <h3 data-i18n="features.f5_title">Español e inglés</h3>
+                    <p data-i18n="features.f5_text">Una comunidad global de jugadores de Spins.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3 data-i18n="features.f6_title">PWA: móvil y escritorio</h3>
+                    <p data-i18n="features.f6_text">Abre y entrena, sin descargas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- EL FREEROLL                                -->
+    <!-- ========================================== -->
+    <section class="freeroll-section">
+        <div class="container text-center">
+            <h2 data-i18n="freeroll.title">Entrena, compite y llévate el bote añadido.</h2>
+            <p class="freeroll-subtitle" data-i18n="freeroll.subtitle">Cada mes, el 10% de los ingresos de Spins Drill
+                se añade al freeroll de suscriptores. Cuantos más seamos, más grande el premio.</p>
+
+            <div class="freeroll-table-container">
+                <table class="freeroll-table">
+                    <thead>
+                        <tr>
+                            <th data-i18n="freeroll.table_header_subs">Suscriptores</th>
+                            <th data-i18n="freeroll.table_header_prize">Bote añadido</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>100</td>
+                            <td>100€</td>
+                        </tr>
+                        <tr>
+                            <td>250</td>
+                            <td>250€</td>
+                        </tr>
+                        <tr>
+                            <td>500</td>
+                            <td>500€</td>
+                        </tr>
+                        <tr>
+                            <td>1.000</td>
+                            <td>1.000€</td>
+                        </tr>
+                        <tr>
+                            <td>10.000</td>
+                            <td>10.000€</td>
+                        </tr>
+                        <tr>
+                            <td>1.000.000</td>
+                            <td>1.000.000€</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="legal-note" data-i18n="freeroll.legal_note">Los freerolls se juegan en clubs privados de
+                plataformas de poker. Consulta las bases legales del torneo para más información. Spins Drill no es una
+                casa de apuestas.</p>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- PRICING                                    -->
+    <!-- ========================================== -->
+    <section class="pricing-section">
+        <div class="container text-center">
+            <div class="pricing-card">
+                <h2 data-i18n="pricing.title">Plan Spins Drill</h2>
+                <div class="price">
+                    <span class="price-amount" data-i18n="pricing.price_month">10€/mes</span>
+                    <span class="price-sep">o</span>
+                    <span class="price-amount" data-i18n="pricing.price_year">99€/año</span>
+                </div>
+                <p class="tax-note" data-i18n="pricing.tax_note">IVA incluido</p>
+                <p class="trial-note" data-i18n="pricing.trial_note">7 días gratis · Cancela cuando quieras</p>
+
+                <ul class="pricing-features">
+                    <li data-i18n="pricing.b1">Acceso ilimitado a todos los escenarios</li>
+                    <li data-i18n="pricing.b2">Stats avanzadas + insignias + freeroll</li>
+                    <li data-i18n="pricing.b3">Entrenamiento diario de 5 minutos</li>
+                </ul>
+
+                <a href="/app" class="btn btn-primary btn-large" data-i18n="pricing.cta">Empezar 7 días gratis</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- FAQ                                        -->
+    <!-- ========================================== -->
+    <section class="faq-section">
+        <div class="container">
+            <h2 class="text-center" data-i18n="faq.title">Preguntas frecuentes</h2>
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <h3 data-i18n="faq.q1">¿Necesito tarjeta para probar?</h3>
+                    <p data-i18n="faq.a1">No. La demo de 5 manos es totalmente gratuita y no requiere registro.</p>
+                </div>
+                <div class="faq-item">
+                    <h3 data-i18n="faq.q2">¿Es una app de apuestas?</h3>
+                    <p data-i18n="faq.a2">No. Cero apuestas, cero riesgo, cero dinero real en la herramienta. Solo
+                        entrenamiento.</p>
+                </div>
+                <div class="faq-item">
+                    <h3 data-i18n="faq.q3">¿Cómo funciona el freeroll?</h3>
+                    <p data-i18n="faq.a3">El 10% de los ingresos mensuales se añade al bote. Para participar en el
+                        freeroll de un mes, debes haber tenido tu suscripción activa durante el mes anterior.</p>
+                </div>
+                <div class="faq-item">
+                    <h3 data-i18n="faq.q4">¿Puedo cancelar cuando quiera?</h3>
+                    <p data-i18n="faq.a4">Sí. Sin permanencia. Si cancelas, mantienes el acceso hasta el final del
+                        periodo pagado.</p>
+                </div>
+                <div class="faq-item">
+                    <h3 data-i18n="faq.q5">¿En qué se diferencia de las tablas?</h3>
+                    <p data-i18n="faq.a5">Aquí las memorizas jugando, no mirándolas. Te enfrentas a la presión del reloj
+                        y recibes feedback inmediato.</p>
+                </div>
+                <div class="faq-item">
+                    <h3 data-i18n="faq.q6">¿Funciona en móvil?</h3>
+                    <p data-i18n="faq.a6">Sí, es una PWA. Se instala en tu pantalla de inicio como una app nativa.</p>
+                </div>
+                <div class="faq-item">
+                    <h3 data-i18n="faq.q7">¿Hay contenido para principiantes?</h3>
+                    <p data-i18n="faq.a7">Sí, empezamos desde cero. No necesitas saber nada de poker para empezar a
+                        entrenar.</p>
+                </div>
+                <div class="faq-item">
+                    <h3 data-i18n="faq.q8">¿En qué idiomas?</h3>
+                    <p data-i18n="faq.a8">Español e inglés desde el día 1.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- FOOTER                                     -->
+    <!-- ========================================== -->
+    <footer class="site-footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <img src="../assets/logo.png" alt="Spins Drill" height="30">
+                <p data-i18n="footer.copyright">Spins Drill © 2026</p>
+            </div>
+            <div class="footer-links">
+                <a href="#" data-i18n="footer.links_about">Sobre la escuela</a>
+                <a href="#" data-i18n="footer.links_contact">Contacto</a>
+                <a href="#" data-i18n="footer.links_terms">Términos</a>
+                <a href="#" data-i18n="footer.links_privacy">Privacidad</a>
+                <a href="#" data-i18n="footer.links_ref">Programa de referidos</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script src="../app/scenarios.js"></script>
+    <script src="i18n.js"></script>
+    <script src="landing.js"></script>
+    <script src="demo.js"></script>
 </body>
 
 </html>

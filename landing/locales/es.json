@@ -1,0 +1,105 @@
+{
+    "header": {
+        "login": "Entrar",
+        "cta": "Probar gratis",
+        "lang_es": "ES",
+        "lang_en": "EN"
+    },
+    "hero": {
+        "badge": "🔒 100% entrenamiento. Cero apuestas. Tus datos, tuyos.",
+        "title": "Entrena tus decisiones preflop. Gana más en tus Spins reales.",
+        "subtitle": "Cada decisión que dominas aquí es dinero que dejas de regalar en las mesas. Calienta 15 minutos al día, comete errores sin riesgo, y siéntate a jugar con la confianza de que tu preflop está afilado.",
+        "cta_primary": "Probar 5 manos gratis",
+        "cta_subtext": "Sin tarjeta. Sin registro. Sin trampa.",
+        "cta_secondary": "Ya soy suscriptor"
+    },
+    "pain": {
+        "title": "¿Te suena?",
+        "p1": "Abres desde BTN y no sabes si tu sizing es el correcto.",
+        "p2": "Defiendes la BB con manos que pierden dinero a largo plazo.",
+        "p3": "En HU short stack juegas \"a lo que salga\" y no por rangos.",
+        "highlight": "En los Spins y Expressos, la gran mayoría de las decisiones que tomarás en tu vida como jugador se toman preflop. Saber qué manos elegir es la línea entre ser un jugador ganador o perdedor, especialmente en los límites de buy-in bajos (0,50€ - 10€)."
+    },
+    "demo": {
+        "title": "Pruébalo tú mismo",
+        "subtitle": "Responde 5 manos reales. Sin registrarte. Sin consecuencias.",
+        "result_title": "Has acertado {correct} de 5",
+        "result_subtitle": "¿Quieres seguir entrenando con más de 200 escenarios?",
+        "result_cta_register": "Registrarme gratis",
+        "result_cta_subscribe": "Suscribirme por 10€/mes"
+    },
+    "how": {
+        "title": "Cómo funciona",
+        "step1_title": "1. Prueba 5 manos gratis",
+        "step1_text": "Sin tarjeta. Sin registro. Tal cual.",
+        "step2_title": "2. Suscríbete por 10€/mes o 99€/año",
+        "step2_text": "Cancela cuando quieras. Sin trampa. 7 días gratis al empezar.",
+        "step3_title": "3. Entrena 5 minutos al día",
+        "step3_text": "Sube de racha. Gana insignias. Compite en el freeroll mensual de suscriptores."
+    },
+    "features": {
+        "title": "Todo lo que necesitas para mejorar",
+        "f1_title": "Racha diaria",
+        "f1_text": "Como Duolingo. 5 minutos hoy, hábito mañana.",
+        "f2_title": "Insignias y medallas",
+        "f2_text": "Reconoce tu progreso real, no tu tiempo.",
+        "f3_title": "Stats por posición y stack",
+        "f3_text": "Descubre dónde pierdes dinero.",
+        "f4_title": "Freeroll mensual",
+        "f4_text": "El 10% de los ingresos de la escuela vuelve a los suscriptores.",
+        "f5_title": "Español e inglés",
+        "f5_text": "Una comunidad global de jugadores de Spins.",
+        "f6_title": "PWA: móvil y escritorio",
+        "f6_text": "Abre y entrena, sin descargas."
+    },
+    "freeroll": {
+        "title": "Entrena, compite y llévate el bote añadido.",
+        "subtitle": "Cada mes, el 10% de los ingresos de Spins Drill se añade al freeroll de suscriptores. Cuantos más seamos, más grande el premio.",
+        "table_header_subs": "Suscriptores",
+        "table_header_prize": "Bote añadido",
+        "legal_note": "Los freerolls se juegan en clubs privados de plataformas de poker. Consulta las bases legales del torneo para más información. Spins Drill no es una casa de apuestas."
+    },
+    "pricing": {
+        "title": "Plan Spins Drill",
+        "price_month": "10€/mes",
+        "price_year": "99€/año",
+        "tax_note": "IVA incluido",
+        "trial_note": "7 días gratis · Cancela cuando quieras",
+        "cta": "Empezar 7 días gratis",
+        "b1": "Acceso ilimitado a todos los escenarios",
+        "b2": "Stats avanzadas + insignias + freeroll",
+        "b3": "Entrenamiento diario de 5 minutos"
+    },
+    "faq": {
+        "title": "Preguntas frecuentes",
+        "q1": "¿Necesito tarjeta para probar?",
+        "a1": "No. La demo de 5 manos es totalmente gratuita y no requiere registro.",
+        "q2": "¿Es una app de apuestas?",
+        "a2": "No. Cero apuestas, cero riesgo, cero dinero real en la herramienta. Solo entrenamiento.",
+        "q3": "¿Cómo funciona el freeroll?",
+        "a3": "El 10% de los ingresos mensuales se añade al bote. Para participar en el freeroll de un mes, debes haber tenido tu suscripción activa durante el mes anterior.",
+        "q4": "¿Puedo cancelar cuando quiera?",
+        "a4": "Sí. Sin permanencia. Si cancelas, mantienes el acceso hasta el final del periodo pagado.",
+        "q5": "¿En qué se diferencia de las tablas?",
+        "a5": "Aquí las memorizas jugando, no mirándolas. Te enfrentas a la presión del reloj y recibes feedback inmediato.",
+        "q6": "¿Funciona en móvil?",
+        "a6": "Sí, es una PWA. Se instala en tu pantalla de inicio como una app nativa.",
+        "q7": "¿Hay contenido para principiantes?",
+        "a7": "Sí, empezamos desde cero. No necesitas saber nada de poker para empezar a entrenar.",
+        "q8": "¿En qué idiomas?",
+        "a8": "Español e inglés desde el día 1."
+    },
+    "footer": {
+        "copyright": "Spins Drill © 2026",
+        "links_about": "Sobre la escuela",
+        "links_contact": "Contacto",
+        "links_terms": "Términos",
+        "links_privacy": "Privacidad",
+        "links_ref": "Programa de referidos"
+    },
+    "cookies": {
+        "text": "Usamos cookies para mejorar tu experiencia y analizar el tráfico. Al continuar, aceptas nuestra política de cookies.",
+        "accept": "Aceptar",
+        "reject": "Rechazar"
+    }
+}

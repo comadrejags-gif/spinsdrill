@@ -1,0 +1,105 @@
+{
+    "header": {
+        "login": "Log in",
+        "cta": "Try for free",
+        "lang_es": "ES",
+        "lang_en": "EN"
+    },
+    "hero": {
+        "badge": "🔒 100% training. Zero gambling. Your data, yours.",
+        "title": "Train your preflop decisions. Earn more in your real Spins.",
+        "subtitle": "Every decision you master here is money you stop giving away at the tables. Warm up 15 minutes a day, make mistakes risk-free, and sit down to play knowing your preflop is sharp.",
+        "cta_primary": "Try 5 hands for free",
+        "cta_subtext": "No card. No signup. No catch.",
+        "cta_secondary": "I'm already a subscriber"
+    },
+    "pain": {
+        "title": "Sounds familiar?",
+        "p1": "You open from BTN and you're not sure if your sizing is right.",
+        "p2": "You defend the BB with hands that lose money in the long run.",
+        "p3": "In HU short stack you play \"whatever comes\" instead of ranges.",
+        "highlight": "In Spins and Expressos, the vast majority of decisions you'll make in your poker life happen preflop. Knowing which hands to play is the line between being a winning or losing player, especially at low buy-in limits (€0.50 - €10)."
+    },
+    "demo": {
+        "title": "Try it yourself",
+        "subtitle": "Answer 5 real hands. No signup. No consequences.",
+        "result_title": "You got {correct} out of 5",
+        "result_subtitle": "Want to keep training with over 200 scenarios?",
+        "result_cta_register": "Sign up for free",
+        "result_cta_subscribe": "Subscribe for €10/month"
+    },
+    "how": {
+        "title": "How it works",
+        "step1_title": "1. Try 5 hands for free",
+        "step1_text": "No card. No signup. Just like that.",
+        "step2_title": "2. Subscribe for €10/month or €99/year",
+        "step2_text": "Cancel anytime. No catch. 7 days free when you start.",
+        "step3_title": "3. Train 5 minutes a day",
+        "step3_text": "Build your streak. Earn badges. Compete in the monthly subscriber freeroll."
+    },
+    "features": {
+        "title": "Everything you need to improve",
+        "f1_title": "Daily streak",
+        "f1_text": "Like Duolingo. 5 minutes today, habit tomorrow.",
+        "f2_title": "Badges and medals",
+        "f2_text": "Recognize your real progress, not your time.",
+        "f3_title": "Stats by position and stack",
+        "f3_text": "Discover where you're losing money.",
+        "f4_title": "Monthly freeroll",
+        "f4_text": "10% of the school's revenue goes back to subscribers.",
+        "f5_title": "Spanish and English",
+        "f5_text": "A global community of Spins players.",
+        "f6_title": "PWA: mobile and desktop",
+        "f6_text": "Open and train, no downloads."
+    },
+    "freeroll": {
+        "title": "Train, compete, and take the added prize.",
+        "subtitle": "Every month, 10% of Spins Drill's revenue is added to the subscriber freeroll. The more of us, the bigger the prize.",
+        "table_header_subs": "Subscribers",
+        "table_header_prize": "Added prize",
+        "legal_note": "Freerolls are played in private poker platform clubs. Check the tournament's legal terms for more info. Spins Drill is not a gambling site."
+    },
+    "pricing": {
+        "title": "Spins Drill Plan",
+        "price_month": "€10/month",
+        "price_year": "€99/year",
+        "tax_note": "VAT included",
+        "trial_note": "7 days free · Cancel anytime",
+        "cta": "Start 7 days free",
+        "b1": "Unlimited access to all scenarios",
+        "b2": "Advanced stats + badges + freeroll",
+        "b3": "Daily 5-minute training"
+    },
+    "faq": {
+        "title": "Frequently asked questions",
+        "q1": "Do I need a card to try?",
+        "a1": "No. The 5-hand demo is completely free and requires no signup.",
+        "q2": "Is this a gambling app?",
+        "a2": "No. Zero gambling, zero risk, zero real money in the tool. Just training.",
+        "q3": "How does the freeroll work?",
+        "a3": "10% of monthly revenue is added to the prize pool. To participate in a month's freeroll, you must have had an active subscription during the previous month.",
+        "q4": "Can I cancel anytime?",
+        "a4": "Yes. No commitment. If you cancel, you keep access until the end of the paid period.",
+        "q5": "How is it different from charts?",
+        "a5": "Here you memorize them by playing, not by looking at them. You face the clock's pressure and get immediate feedback.",
+        "q6": "Does it work on mobile?",
+        "a6": "Yes, it's a PWA. It installs on your home screen like a native app.",
+        "q7": "Is there content for beginners?",
+        "a7": "Yes, we start from scratch. You don't need to know anything about poker to start training.",
+        "q8": "In what languages?",
+        "a8": "Spanish and English from day 1."
+    },
+    "footer": {
+        "copyright": "Spins Drill © 2026",
+        "links_about": "About the school",
+        "links_contact": "Contact",
+        "links_terms": "Terms",
+        "links_privacy": "Privacy",
+        "links_ref": "Referral program"
+    },
+    "cookies": {
+        "text": "We use cookies to improve your experience and analyze traffic. By continuing, you accept our cookie policy.",
+        "accept": "Accept",
+        "reject": "Reject"
+    }
+}
