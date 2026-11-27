@@ -25,7 +25,7 @@ const I18N = {
 
     async load(lang) {
         try {
-            const res = await fetch(`/locales/${lang}.json`);
+            const res = await fetch(`/landing/locales/${lang}.json`);
             this.dict = await res.json();
         } catch (error) {
             console.error(`Error cargando idioma ${lang}:`, error);
