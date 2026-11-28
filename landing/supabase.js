@@ -14,10 +14,13 @@ async function checkAuth() {
 }
 
 // Función para registrar un usuario
-async function signUp(email, password) {
+async function signUp(email, password, metadata = {}) {
     const { data, error } = await supabase.auth.signUp({
         email: email,
         password: password,
+        options: {
+            data: metadata // Aquí se guardan el nombre, teléfono, etc.
+        }
     });
     return { data, error };
 }

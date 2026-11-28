@@ -5,11 +5,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Entrar - Spins Drill</title>
-    <link rel="stylesheet" href="/landing/landing.css"> <!-- Reutilizamos estilos -->
+    <link rel="stylesheet" href="/landing/landing.css">
     <style>
+        /* Estilos para el formulario de login/registro */
         .login-container {
-            max-width: 400px;
-            margin: 100px auto;
+            max-width: 500px;
+            /* Un poco más ancho para los campos nuevos */
+            margin: 40px auto;
             background: var(--bg-card);
             padding: 40px;
             border-radius: 20px;
@@ -22,17 +24,29 @@
             color: var(--accent-orange);
         }
 
+        .form-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .form-row>.form-group {
+            flex: 1;
+        }
+
         .form-group {
-            margin-bottom: 20px;
+            margin-bottom: 15px;
         }
 
         .form-group label {
             display: block;
             margin-bottom: 8px;
             color: var(--text-muted);
+            font-size: 0.9rem;
         }
 
-        .form-group input {
+        .form-group input,
+        .form-group select {
             width: 100%;
             padding: 12px;
             border-radius: 8px;
@@ -40,16 +54,34 @@
             background: var(--bg-dark);
             color: white;
             font-family: inherit;
+            font-size: 1rem;
         }
 
-        .form-group input:focus {
+        .form-group input:focus,
+        .form-group select:focus {
             outline: none;
             border-color: var(--accent-orange);
         }
 
+        .password-wrapper {
+            position: relative;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.2rem;
+        }
+
         .btn-full {
             width: 100%;
-            margin-top: 10px;
+            margin-top: 15px;
         }
 
         .toggle-auth {
@@ -72,6 +104,11 @@
             text-align: center;
             display: none;
         }
+
+        /* Ocultar campos de registro en el modo login */
+        .register-only {
+            display: none;
+        }
     </style>
 </head>
 
@@ -81,44 +118,121 @@
         <h2 id="auth-title">Entrar en Spins Drill</h2>
 
         <form id="auth-form">
+            <!-- CAMPOS EXCLUSIVOS DE REGISTRO -->
+            <div class="form-row register-only">
+                <div class="form-group">
+                    <label for="name">Nombre</label>
+                    <input type="text" id="name" placeholder="Ej. Juan">
+                </div>
+                <div class="form-group">
+                    <label for="lastname">Apellido</label>
+                    <input type="text" id="lastname" placeholder="Ej. Pérez">
+                </div>
+            </div>
+
+            <div class="form-row register-only">
+                <div class="form-group">
+                    <label for="phone">Teléfono</label>
+                    <input type="tel" id="phone" placeholder="+34 600 000 000">
+                </div>
+                <div class="form-group">
+                    <label for="birthdate">Fecha de nacimiento</label>
+                    <input type="date" id="birthdate">
+                </div>
+            </div>
+
+            <div class="form-group register-only">
+                <label for="level">Nivel de poker</label>
+                <select id="level">
+                    <option value="novato">Novato (Aprendiendo las reglas)</option>
+                    <option value="principiante">Principiante (Juego recreativo)</option>
+                    <option value="veterano">Veterano (Juego regular)</option>
+                    <option value="pro">Pro (Gano consistentemente)</option>
+                </select>
+            </div>
+
+            <!-- CAMPOS COMUNES (LOGIN Y REGISTRO) -->
             <div class="form-group">
                 <label for="email">Email</label>
                 <input type="email" id="email" required placeholder="tu@email.com">
             </div>
+
             <div class="form-group">
                 <label for="password">Contraseña</label>
-                <input type="password" id="password" required placeholder="••••••••">
+                <div class="password-wrapper">
+                    <input type="password" id="password" required placeholder="••••••••">
+                    <button type="button" class="toggle-password" id="toggle-pass1">👁️</button>
+                </div>
             </div>
+
+            <!-- CONFIRMACIÓN DE CONTRASEÑA (SOLO REGISTRO) -->
+            <div class="form-group register-only">
+                <label for="confirm-password">Confirmar contraseña</label>
+                <div class="password-wrapper">
+                    <input type="password" id="confirm-password" placeholder="••••••••">
+                    <button type="button" class="toggle-password" id="toggle-pass2">👁️</button>
+                </div>
+            </div>
+
             <button type="submit" class="btn btn-primary btn-full" id="submit-btn">Entrar</button>
             <p class="error-msg" id="error-msg"></p>
         </form>
 
         <p class="toggle-auth">
-            ¿No tienes cuenta? <a id="toggle-link">Regístrate gratis</a>
+            <span id="toggle-text">¿No tienes cuenta?</span> <a id="toggle-link">Regístrate gratis</a>
         </p>
     </div>
 
     <script src="/landing/supabase.js"></script>
     <script>
-        let isLogin = true; // Por defecto mostramos el login
+        let isLogin = true;
         const form = document.getElementById('auth-form');
         const title = document.getElementById('auth-title');
         const submitBtn = document.getElementById('submit-btn');
         const toggleLink = document.getElementById('toggle-link');
+        const toggleText = document.getElementById('toggle-text');
         const errorMsg = document.getElementById('error-msg');
+        const registerFields = document.querySelectorAll('.register-only');
+
+        // Lógica para mostrar/ocultar contraseña
+        function setupPasswordToggle(btnId, inputId) {
+            const btn = document.getElementById(btnId);
+            const input = document.getElementById(inputId);
+            btn.addEventListener('click', () => {
+                if (input.type === 'password') {
+                    input.type = 'text';
+                    btn.textContent = '🙈';
+                } else {
+                    input.type = 'password';
+                    btn.textContent = '👁️';
+                }
+            });
+        }
+        setupPasswordToggle('toggle-pass1', 'password');
+        setupPasswordToggle('toggle-pass2', 'confirm-password');
 
         // Cambiar entre Login y Registro
         toggleLink.addEventListener('click', (e) => {
             e.preventDefault();
             isLogin = !isLogin;
+
             if (isLogin) {
                 title.textContent = 'Entrar en Spins Drill';
                 submitBtn.textContent = 'Entrar';
+                toggleText.textContent = '¿No tienes cuenta?';
                 toggleLink.textContent = 'Regístrate gratis';
+                registerFields.forEach(el => el.style.display = 'none');
+                // Quitar required a los campos ocultos para que no bloqueen el login
+                document.getElementById('name').required = false;
+                document.getElementById('confirm-password').required = false;
             } else {
                 title.textContent = 'Crear cuenta en Spins Drill';
                 submitBtn.textContent = 'Registrarme';
-                toggleLink.textContent = 'Ya tengo cuenta';
+                toggleText.textContent = '¿Ya tienes cuenta?';
+                toggleLink.textContent = 'Inicia sesión';
+                registerFields.forEach(el => el.style.display = 'block');
+                document.getElementById('name').required = true;
+                document.getElementById('confirm-password').required = true;
             }
             errorMsg.style.display = 'none';
         });
@@ -128,25 +242,61 @@
             e.preventDefault();
             const email = document.getElementById('email').value;
             const password = document.getElementById('password').value;
+
             submitBtn.disabled = true;
             submitBtn.textContent = 'Cargando...';
             errorMsg.style.display = 'none';
 
-            let result;
-            if (isLogin) {
-                result = await signIn(email, password);
-            } else {
-                result = await signUp(email, password);
-            }
+            try {
+                if (isLogin) {
+                    const { data, error } = await signIn(email, password);
+                    if (error) throw error;
+                    window.location.href = '/app/index.html';
+                } else {
+                    // Validaciones extra para el registro
+                    const confirmPassword = document.getElementById('confirm-password').value;
+                    if (password !== confirmPassword) {
+                        throw new Error("Las contraseñas no coinciden.");
+                    }
+                    if (password.length < 6) {
+                        throw new Error("La contraseña debe tener al menos 6 caracteres.");
+                    }
 
-            if (result.error) {
-                errorMsg.textContent = result.error.message;
+                    // Recopilar metadatos extra
+                    const metadata = {
+                        first_name: document.getElementById('name').value,
+                        last_name: document.getElementById('lastname').value,
+                        phone: document.getElementById('phone').value,
+                        birthdate: document.getElementById('birthdate').value,
+                        poker_level: document.getElementById('level').value
+                    };
+
+                    // Llamar a Supabase (necesitamos modificar la función signUp en supabase.js para aceptar metadata)
+                    const { data, error } = await supabase.auth.signUp({
+                        email: email,
+                        password: password,
+                        options: { data: metadata }
+                    });
+
+                    if (error) throw error;
+
+                    // Si no requiere confirmación de email, redirigimos
+                    if (data.session) {
+                        window.location.href = '/app/index.html';
+                    } else {
+                        // Si requiere confirmación
+                        errorMsg.style.color = '#4ade80';
+                        errorMsg.textContent = "¡Registro exitoso! Revisa tu correo para confirmar la cuenta.";
+                        errorMsg.style.display = 'block';
+                        submitBtn.textContent = 'Revisa tu correo';
+                    }
+                }
+            } catch (err) {
+                errorMsg.textContent = err.message || "Ocurrió un error inesperado.";
+                errorMsg.style.color = '#f87171';
                 errorMsg.style.display = 'block';
                 submitBtn.disabled = false;
                 submitBtn.textContent = isLogin ? 'Entrar' : 'Registrarme';
-            } else {
-                // Éxito: Redirigir a la app
-                window.location.href = '/app/index.html';
             }
         });
 
