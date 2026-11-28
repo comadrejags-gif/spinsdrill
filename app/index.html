@@ -58,6 +58,25 @@
         <button id="end-practice">Terminar práctica</button>
     </div>
 
+    <!-- SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="/landing/supabase.js"></script>
+
+    <!-- Tu script de protección -->
+    <script>
+        // Comprobar si hay sesión antes de cargar la app
+        checkAuth().then(session => {
+            if (!session) {
+                // Si no hay sesión, patada al login
+                window.location.href = '/app/login.html';
+            } else {
+                console.log("Usuario autenticado:", session.user.email);
+                // Aquí luego cargaremos los datos del usuario
+            }
+        });
+    </script>
+
+    <!-- Tus scripts actuales -->
     <script src="scenarios.js"></script>
     <script src="filters.js"></script>
     <script src="app.js"></script>
