@@ -61,37 +61,15 @@
     </div>
 
     <!-- SCRIPTS -->
+    <!-- 1. Cargamos Supabase -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="/landing/supabase.js"></script>
-    <script src="scenarios.js"></script>
-    <script src="filters.js"></script>
 
-    <script>
-        // Esperamos a que el HTML esté listo
-        document.addEventListener('DOMContentLoaded', async () => {
-            // 1. Verificamos la sesión
-            const session = await checkAuth();
+    <!-- 2. Cargamos nuestro archivo puente que hará el resto -->
+    <script src="/app/init.js"></script>
+</body>
 
-            if (!session) {
-                window.location.href = '/app/login.html';
-                return;
-            }
-
-            // 2. Si hay sesión, cargamos app.js
-            const script = document.createElement('script');
-            script.src = '/app/app.js';
-
-            // 3. Cuando el script termine de cargar, avisamos a la app que empiece
-            script.onload = () => {
-                // El evento DOMContentLoaded ya se disparó, así que llamamos a initApp directamente
-                if (typeof initApp === 'function') {
-                    initApp();
-                }
-            };
-
-            document.body.appendChild(script);
-        });
-    </script>
+</html>
 </body>
 
 </html>

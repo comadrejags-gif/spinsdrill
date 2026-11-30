@@ -328,14 +328,13 @@ function formatTime(sec) {
     return `${mins}m ${secs}s`;
 }
 
-// ... (Todo tu código de las funciones loadRandomScenario, renderTable, endSession, etc. se queda igual) ...
+// ... (todo el código de tus funciones se queda igual) ...
 
 // ==========================================
-// INICIALIZACIÓN DE LA APP
+// FUNCIÓN DE INICIALIZACIÓN (Será llamada desde init.js)
 // ==========================================
-
 async function initApp() {
-    // 1. Cargar historial local y estadísticas de la nube
+    // 1. Cargar historial local y estadísticas
     loadHistory();
     await loadCloudStats();
 
@@ -348,13 +347,12 @@ async function initApp() {
     detectDuplicates();
 
     // 4. Asignar eventos a los botones
-    // Usamos .onclick para que si se recarga, no se dupliquen los eventos
     startBtn.onclick = () => {
         startSession();
         homeScreen.classList.add('hidden');
         practiceScreen.classList.remove('hidden');
 
-        // Pequeño retraso para que el navegador dibuje la mesa ovalada antes de las cartas
+        // Pequeño retraso para que el navegador dibuje la mesa
         setTimeout(() => {
             loadRandomScenario();
         }, 100);
@@ -367,8 +365,3 @@ async function initApp() {
         displayStatsSummary();
     };
 }
-
-// Iniciar la app cuando el DOM esté listo (¡Esto es clave!)
-document.addEventListener('DOMContentLoaded', () => {
-    initApp();
-});
