@@ -328,51 +328,53 @@ function formatTime(sec) {
     return `${mins}m ${secs}s`;
 }
 
-// ... (todo tu código anterior se queda igual) ...
+// ==========================================
+// INICIALIZACIÓN DE LA APP
+// ==========================================
 
-// Al final de app.js
-
-// 1. Función para iniciar la app
+// Función que se ejecuta al cargar la página
 async function initApp() {
+    // 1. Cargar historial y estadísticas
     loadHistory();
     await loadCloudStats();
 
-    // Nos aseguramos de que se vea la pantalla correcta
+    // 2. Mostrar la pantalla de inicio
     homeScreen.classList.remove('hidden');
     practiceScreen.classList.add('hidden');
 
+    // 3. Actualizar los textos de inicio
     displayStatsSummary();
     detectDuplicates();
+
+    // 4. Configurar el botón de Iniciar Práctica
+    const startBtn = document.getElementById('start-practice');
+    if (startBtn) {
+        // Usamos una función anónima para no duplicar eventos
+        startBtn.onclick = () => {
+            startSession();
+            homeScreen.classList.add('hidden');
+            practiceScreen.classList.remove('hidden');
+
+            // Retraso para que la mesa se dibuje correctamente
+            setTimeout(() => {
+                loadRandomScenario();
+            }, 100);
+        };
+    }
+
+    // 5. Configurar el botón de Terminar Práctica
+    const endBtn = document.getElementById('end-practice');
+    if (endBtn) {
+        endBtn.onclick = () => {
+            endSession();
+            practiceScreen.classList.add('hidden');
+            homeScreen.classList.remove('hidden');
+            displayStatsSummary();
+        };
+    }
 }
 
-// 2. Asignar los eventos a los botones (ASEGURÁNDONOS DE QUE SOLO SE ASIGNEN UNA VEZ)
-if (startBtn) {
-    startBtn.replaceWith(startBtn.cloneNode(true)); // Truco para limpiar eventos viejos
-    const newStartBtn = document.getElementById('start-practice');
-    newStartBtn.addEventListener('click', () => {
-        startSession();
-        homeScreen.classList.add('hidden');
-        practiceScreen.classList.remove('hidden');
-
-        // Damos un pequeño respiro para que el navegador dibuje la mesa ovalada
-        setTimeout(() => {
-            loadRandomScenario();
-        }, 150); // 150ms es suficiente
-    });
-}
-
-if (endBtn) {
-    endBtn.replaceWith(endBtn.cloneNode(true));
-    const newEndBtn = document.getElementById('end-practice');
-    newEndBtn.addEventListener('click', () => {
-        endSession();
-        practiceScreen.classList.add('hidden');
-        homeScreen.classList.remove('hidden');
-        displayStatsSummary();
-    });
-}
-
-// 3. Iniciar todo cuando cargue
-setTimeout(() => {
+// Ejecutar cuando el DOM esté listo
+document.addEventListener('DOMContentLoaded', () => {
     initApp();
-}, 100);
+});

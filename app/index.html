@@ -23,7 +23,8 @@
 
     <!-- Pantalla de práctica (oculta inicialmente) -->
     <div id="practice-screen" class="hidden">
-        <button id="end-practice">Terminar práctica</button> <!-- Fuera del div app para que no se aplaste -->
+        <!-- Movemos el botón aquí adentro para que se oculte con la pantalla -->
+        <button id="end-practice">Terminar práctica</button>
 
         <div id="app">
             <header>
@@ -47,6 +48,7 @@
             <div id="feedback"></div>
         </div>
     </div>
+
     <!-- Modal para elegir cantidad de raise -->
     <div id="raise-modal" class="modal hidden">
         <div class="modal-content">
@@ -58,25 +60,20 @@
         </div>
     </div>
 
-
     <!-- SCRIPTS -->
-    <!-- 1. Cargamos las librerías base -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="/landing/supabase.js"></script>
     <script src="scenarios.js"></script>
     <script src="filters.js"></script>
 
-    <!-- 2. Comprobamos sesión y, si todo va bien, cargamos la app -->
     <script>
         document.addEventListener('DOMContentLoaded', async () => {
             const session = await checkAuth();
-
             if (!session) {
                 window.location.href = '/app/login.html';
                 return;
             }
-
-            // Cargamos app.js
+            // Cargamos app.js solo si hay sesión
             const script = document.createElement('script');
             script.src = '/app/app.js';
             document.body.appendChild(script);
