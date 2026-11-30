@@ -344,9 +344,16 @@ endBtn.addEventListener('click', () => {
     displayStatsSummary();
 });
 
-loadCloudStats(); // Cargar estadísticas desde la nube al inicio
-loadHistory();
-displayStatsSummary();
-detectDuplicates();
-homeScreen.classList.remove('hidden');
-practiceScreen.classList.add('hidden');
+document.addEventListener('DOMContentLoaded', async () => {
+    // Cargar estadísticas de la nube
+    await loadCloudStats();
+
+    // Cargar historial local
+    loadHistory();
+    displayStatsSummary();
+    detectDuplicates();
+
+    // Mostrar pantalla de inicio
+    homeScreen.classList.remove('hidden');
+    practiceScreen.classList.add('hidden');
+});
