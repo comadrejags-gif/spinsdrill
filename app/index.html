@@ -23,6 +23,8 @@
 
     <!-- Pantalla de práctica (oculta inicialmente) -->
     <div id="practice-screen" class="hidden">
+        <button id="end-practice">Terminar práctica</button> <!-- Fuera del div app para que no se aplaste -->
+
         <div id="app">
             <header>
                 <h1>Spins Drill</h1>
@@ -44,19 +46,18 @@
 
             <div id="feedback"></div>
         </div>
-        <!-- Modal para elegir cantidad de raise -->
-        <div id="raise-modal" class="modal hidden">
-            <div class="modal-content">
-                <h3>Elige tu raise</h3>
-                <button data-raise="2bb">2bb</button>
-                <button data-raise="3bb">3bb</button>
-                <button data-raise="allin">All‑in</button>
-                <button id="cancel-raise">Cancelar</button>
-            </div>
-        </div>
-        <!-- Añadimos el botón para terminar -->
-        <button id="end-practice">Terminar práctica</button>
     </div>
+    <!-- Modal para elegir cantidad de raise -->
+    <div id="raise-modal" class="modal hidden">
+        <div class="modal-content">
+            <h3>Elige tu raise</h3>
+            <button data-raise="2bb">2bb</button>
+            <button data-raise="3bb">3bb</button>
+            <button data-raise="allin">All‑in</button>
+            <button id="cancel-raise">Cancelar</button>
+        </div>
+    </div>
+
 
     <!-- SCRIPTS -->
     <!-- 1. Cargamos las librerías base -->

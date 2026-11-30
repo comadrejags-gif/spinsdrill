@@ -328,43 +328,51 @@ function formatTime(sec) {
     return `${mins}m ${secs}s`;
 }
 
-startBtn.addEventListener('click', () => {
-    startSession();
-    homeScreen.classList.add('hidden');
-    practiceScreen.classList.remove('hidden');
-    requestAnimationFrame(() => {
-        loadRandomScenario();
-    });
-});
-
-endBtn.addEventListener('click', () => {
-    endSession();
-    practiceScreen.classList.add('hidden');
-    homeScreen.classList.remove('hidden');
-    displayStatsSummary();
-});
-
-// ... (todo el código anterior de app.js se mantiene igual hasta llegar a los eventos) ...
+// ... (todo tu código anterior se queda igual) ...
 
 // Al final de app.js
 
+// 1. Función para iniciar la app
 async function initApp() {
-    // Cargar historial local
     loadHistory();
-
-    // Cargar estadísticas de la nube
     await loadCloudStats();
 
-    // Configurar la pantalla de inicio
+    // Nos aseguramos de que se vea la pantalla correcta
     homeScreen.classList.remove('hidden');
     practiceScreen.classList.add('hidden');
 
-    // Mostrar estadísticas iniciales
     displayStatsSummary();
     detectDuplicates();
 }
 
-// Iniciar la app (con un pequeño delay para asegurar que el HTML está listo)
+// 2. Asignar los eventos a los botones (ASEGURÁNDONOS DE QUE SOLO SE ASIGNEN UNA VEZ)
+if (startBtn) {
+    startBtn.replaceWith(startBtn.cloneNode(true)); // Truco para limpiar eventos viejos
+    const newStartBtn = document.getElementById('start-practice');
+    newStartBtn.addEventListener('click', () => {
+        startSession();
+        homeScreen.classList.add('hidden');
+        practiceScreen.classList.remove('hidden');
+
+        // Damos un pequeño respiro para que el navegador dibuje la mesa ovalada
+        setTimeout(() => {
+            loadRandomScenario();
+        }, 150); // 150ms es suficiente
+    });
+}
+
+if (endBtn) {
+    endBtn.replaceWith(endBtn.cloneNode(true));
+    const newEndBtn = document.getElementById('end-practice');
+    newEndBtn.addEventListener('click', () => {
+        endSession();
+        practiceScreen.classList.add('hidden');
+        homeScreen.classList.remove('hidden');
+        displayStatsSummary();
+    });
+}
+
+// 3. Iniciar todo cuando cargue
 setTimeout(() => {
     initApp();
 }, 100);
