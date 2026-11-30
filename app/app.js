@@ -328,53 +328,47 @@ function formatTime(sec) {
     return `${mins}m ${secs}s`;
 }
 
+// ... (Todo tu código de las funciones loadRandomScenario, renderTable, endSession, etc. se queda igual) ...
+
 // ==========================================
 // INICIALIZACIÓN DE LA APP
 // ==========================================
 
-// Función que se ejecuta al cargar la página
 async function initApp() {
-    // 1. Cargar historial y estadísticas
+    // 1. Cargar historial local y estadísticas de la nube
     loadHistory();
     await loadCloudStats();
 
-    // 2. Mostrar la pantalla de inicio
+    // 2. Asegurarnos de que las pantallas están en su sitio
     homeScreen.classList.remove('hidden');
     practiceScreen.classList.add('hidden');
 
-    // 3. Actualizar los textos de inicio
+    // 3. Mostrar estadísticas
     displayStatsSummary();
     detectDuplicates();
 
-    // 4. Configurar el botón de Iniciar Práctica
-    const startBtn = document.getElementById('start-practice');
-    if (startBtn) {
-        // Usamos una función anónima para no duplicar eventos
-        startBtn.onclick = () => {
-            startSession();
-            homeScreen.classList.add('hidden');
-            practiceScreen.classList.remove('hidden');
+    // 4. Asignar eventos a los botones
+    // Usamos .onclick para que si se recarga, no se dupliquen los eventos
+    startBtn.onclick = () => {
+        startSession();
+        homeScreen.classList.add('hidden');
+        practiceScreen.classList.remove('hidden');
 
-            // Retraso para que la mesa se dibuje correctamente
-            setTimeout(() => {
-                loadRandomScenario();
-            }, 100);
-        };
-    }
+        // Pequeño retraso para que el navegador dibuje la mesa ovalada antes de las cartas
+        setTimeout(() => {
+            loadRandomScenario();
+        }, 100);
+    };
 
-    // 5. Configurar el botón de Terminar Práctica
-    const endBtn = document.getElementById('end-practice');
-    if (endBtn) {
-        endBtn.onclick = () => {
-            endSession();
-            practiceScreen.classList.add('hidden');
-            homeScreen.classList.remove('hidden');
-            displayStatsSummary();
-        };
-    }
+    endBtn.onclick = () => {
+        endSession();
+        practiceScreen.classList.add('hidden');
+        homeScreen.classList.remove('hidden');
+        displayStatsSummary();
+    };
 }
 
-// Ejecutar cuando el DOM esté listo
+// Iniciar la app cuando el DOM esté listo (¡Esto es clave!)
 document.addEventListener('DOMContentLoaded', () => {
     initApp();
 });
