@@ -2,23 +2,27 @@
 // supabase.js – Conexión con la base de datos
 // ============================================================
 
-// Asegúrate de que estas dos variables tengan tus datos reales
 const SUPABASE_URL = 'https://hosacqvjlmvcbpdemmbs.supabase.co';
-const SUPABASE_ANON_KEY = 'sb_publishable_82K_As7W2pUWns9en10ZJw_uNZT34UT'; // ¡Pega tu clave completa aquí!
+const SUPABASE_ANON_KEY = 'sb_publishable_82K_As7W2pUWns9en10ZJw_uNZT34UT';
 
-// Crear el cliente
-const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-console.log("✅ Supabase inicializado correctamente");
+// Verificamos que la librería de Supabase se haya cargado desde el CDN
+if (window.supabase) {
+    window.supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    console.log("✅ Supabase inicializado correctamente");
+} else {
+    console.error("❌ Error: La librería de Supabase no se cargó. Revisa el CDN en el HTML.");
+}
 
 // Comprobar sesión
 async function checkAuth() {
-    const { data: { session } } = await supabase.auth.getSession();
+    if (!window.supabaseClient) return null;
+    const { data: { session } } = await window.supabaseClient.auth.getSession();
     return session;
 }
 
 // Función de registro
 async function signUp(email, password, metadata = {}) {
-    const { data, error } = await supabase.auth.signUp({
+    const { data, error } = await window.supabaseClient.auth.signUp({
         email: email,
         password: password,
         options: { data: metadata }
@@ -28,9 +32,17 @@ async function signUp(email, password, metadata = {}) {
 
 // Función de login
 async function signIn(email, password) {
-    const { data, error } = await supabase.auth.signInWithPassword({
+    const { data, error } = await window.supabaseClient.auth.signInWithPassword({
         email: email,
         password: password,
     });
     return { data, error };
+}
+
+// Función de logout
+async function signOut() {
+    if (window.supabaseClient) {
+        await window.supabaseClient.auth.signOut();
+        window.location.href = '/';
+    }
 }

@@ -10,7 +10,6 @@
         /* Estilos para el formulario de login/registro */
         .login-container {
             max-width: 500px;
-            /* Un poco más ancho para los campos nuevos */
             margin: 40px auto;
             background: var(--bg-card);
             padding: 40px;
@@ -182,6 +181,8 @@
             <span id="toggle-text">¿No tienes cuenta?</span> <a id="toggle-link">Regístrate gratis</a>
         </p>
     </div>
+
+    <!-- SCRIPTS: El orden es crucial -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="/landing/supabase.js"></script>
     <script>
@@ -222,7 +223,6 @@
                 toggleText.textContent = '¿No tienes cuenta?';
                 toggleLink.textContent = 'Regístrate gratis';
                 registerFields.forEach(el => el.style.display = 'none');
-                // Quitar required a los campos ocultos para que no bloqueen el login
                 document.getElementById('name').required = false;
                 document.getElementById('confirm-password').required = false;
             } else {
@@ -271,12 +271,8 @@
                         poker_level: document.getElementById('level').value
                     };
 
-                    // Llamar a Supabase (necesitamos modificar la función signUp en supabase.js para aceptar metadata)
-                    const { data, error } = await supabase.auth.signUp({
-                        email: email,
-                        password: password,
-                        options: { data: metadata }
-                    });
+                    // Llamamos a nuestra función signUp (no directamente a supabase.auth)
+                    const { data, error } = await signUp(email, password, metadata);
 
                     if (error) throw error;
 
