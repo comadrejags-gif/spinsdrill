@@ -46,3 +46,47 @@ async function signOut() {
         window.location.href = '/';
     }
 }
+
+// ============================================================
+// Funciones para la base de datos (Perfiles)
+// ============================================================
+
+// Obtener los datos del usuario actual
+async function getUserProfile() {
+    // Obtenemos la sesión actual
+    const { data: { user } } = await window.supabaseClient.auth.getUser();
+    if (!user) return null;
+
+    // Buscamos en la tabla 'profiles' el registro que coincida con el ID del usuario
+    const { data, error } = await window.supabaseClient
+        .from('profiles')
+        .select('*')
+        .eq('id', user.id)
+        .single();
+
+    if (error) {
+        console.error("Error al obtener el perfil:", error);
+        return null;
+    }
+    return data;
+}
+
+// Guardar o actualizar los datos del usuario
+async function updateUserProfile(stats) {
+    const { data: { user } } = await window.supabaseClient.auth.getUser();
+    if (!user) return;
+
+    const { error } = await window.supabaseClient
+        .from('profiles')
+        .upsert({
+            id: user.id,
+            email: user.email,
+            ...stats // Aquí pasamos los datos nuevos (total_hands, correct_hands, etc.)
+        });
+
+    if (error) {
+        console.error("Error al actualizar el perfil:", error);
+    } else {
+        console.log("✅ Progreso guardado en la nube");
+    }
+}

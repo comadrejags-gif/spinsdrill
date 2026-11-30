@@ -68,6 +68,17 @@ function detectDuplicates() {
     return duplicates;
 }
 
+async function loadCloudStats() {
+    const profile = await getUserProfile();
+    if (profile) {
+        // Aquí actualizamos el HTML con los datos reales
+        console.log("Datos cargados de la nube:", profile);
+
+        // Ejemplo: Si tienes un div con id="stat-total-hands", lo actualizas
+        // document.getElementById('stat-total-hands').textContent = profile.total_hands;
+    }
+}
+
 function loadHistory() {
     const stored = localStorage.getItem('spinsdrill_sessions');
     sessionsHistory = stored ? JSON.parse(stored) : [];
@@ -250,24 +261,40 @@ function startSession() {
     };
 }
 
-function endSession() {
+async function endSession() {
     session.endTime = new Date();
     const durationMs = session.endTime - session.startTime;
     const durationSec = Math.round(durationMs / 1000);
 
-    const sessionToSave = {
-        ...session,
-        durationSec,
-        date: new Date().toISOString()
-    };
-
-    // Añadir al array global para que displayStatsSummary lo vea
+    const sessionToSave = { ...session, durationSec, date: new Date().toISOString() };
     sessionsHistory.push(sessionToSave);
-
-    // Guardar en localStorage usando el array global actualizado
     localStorage.setItem('spinsdrill_sessions', JSON.stringify(sessionsHistory));
 
-    startSession();
+    // --- NUEVA LÓGICA PARA SUPABASE ---
+    try {
+        // 1. Obtener datos actuales del usuario
+        let profile = await getUserProfile();
+
+        // 2. Calcular los nuevos totales
+        const newTotalHands = (profile?.total_hands || 0) + session.totalQuestions;
+        const newCorrectHands = (profile?.correct_hands || 0) + session.correct;
+        const newTotalTime = (profile?.total_time_seconds || 0) + durationSec;
+
+        // (Aquí podríamos calcular la racha más adelante)
+
+        // 3. Enviar a Supabase
+        await updateUserProfile({
+            total_hands: newTotalHands,
+            correct_hands: newCorrectHands,
+            total_time_seconds: newTotalTime
+        });
+
+    } catch (error) {
+        console.error("No se pudo guardar en la nube, pero se guardó en local:", error);
+    }
+    // ---------------------------------
+
+    startSession(); // Reiniciamos la sesión local
 }
 function displayStatsSummary() {
     const totalSessions = sessionsHistory.length;
@@ -317,6 +344,7 @@ endBtn.addEventListener('click', () => {
     displayStatsSummary();
 });
 
+loadCloudStats(); // Cargar estadísticas desde la nube al inicio
 loadHistory();
 displayStatsSummary();
 detectDuplicates();
