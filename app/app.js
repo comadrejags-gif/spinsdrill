@@ -344,16 +344,27 @@ endBtn.addEventListener('click', () => {
     displayStatsSummary();
 });
 
-document.addEventListener('DOMContentLoaded', async () => {
+// ... (todo el código anterior de app.js se mantiene igual hasta llegar a los eventos) ...
+
+// Al final de app.js
+
+async function initApp() {
+    // Cargar historial local
+    loadHistory();
+
     // Cargar estadísticas de la nube
     await loadCloudStats();
 
-    // Cargar historial local
-    loadHistory();
-    displayStatsSummary();
-    detectDuplicates();
-
-    // Mostrar pantalla de inicio
+    // Configurar la pantalla de inicio
     homeScreen.classList.remove('hidden');
     practiceScreen.classList.add('hidden');
-});
+
+    // Mostrar estadísticas iniciales
+    displayStatsSummary();
+    detectDuplicates();
+}
+
+// Iniciar la app (con un pequeño delay para asegurar que el HTML está listo)
+setTimeout(() => {
+    initApp();
+}, 100);

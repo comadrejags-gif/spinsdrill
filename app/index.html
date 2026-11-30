@@ -12,7 +12,7 @@
     <!-- Pantalla de inicio -->
     <div id="home-screen">
         <header>
-            <img src="../assets/logo.png" alt="Spins Drill" id="logo">
+            <img src="/assets/logo.png" alt="Spins Drill" id="logo">
             <h1>Spins Drill</h1>
         </header>
         <div id="stats-summary">
@@ -68,25 +68,16 @@
     <!-- 2. Comprobamos sesión y, si todo va bien, cargamos la app -->
     <script>
         document.addEventListener('DOMContentLoaded', async () => {
-            // 1. Comprobar si hay sesión
             const session = await checkAuth();
 
             if (!session) {
-                // Si no hay sesión, redirigimos al login
                 window.location.href = '/app/login.html';
-                return; // Detenemos la ejecución aquí
+                return;
             }
 
-            // 2. Si hay sesión, cargamos el script principal de la app
-            console.log("Usuario autenticado:", session.user.email);
-
+            // Cargamos app.js
             const script = document.createElement('script');
-            script.src = '/app/app.js'; // Ruta absoluta para asegurar que lo encuentra
-            script.onload = () => {
-                // Forzamos un pequeño reflow para que la mesa se dibuje bien
-                const table = document.getElementById('table');
-                if (table) void table.offsetWidth;
-            };
+            script.src = '/app/app.js';
             document.body.appendChild(script);
         });
     </script>
