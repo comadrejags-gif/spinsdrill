@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activa tu suscripción - Spins Drill</title>
+    <link rel="stylesheet" href="/landing/landing.css">
+    <!-- Cargamos el script del botón de Stripe -->
+    <script async src="https://js.stripe.com/v3/buy-button.js"></script>
+    <style>
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: var(--bg-dark);
+        }
+
+        .paywall-container {
+            display: flex;
+            max-width: 1000px;
+            width: 100%;
+            background: var(--bg-card);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--border-color);
+        }
+
+        .paywall-left {
+            flex: 1;
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .paywall-left h1 {
+            color: var(--accent-orange);
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+
+        .paywall-left p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+
+        .paywall-features {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .paywall-features li {
+            margin-bottom: 15px;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .paywall-features li::before {
+            content: "✅";
+        }
+
+        /* Espacio para el video */
+        .video-placeholder {
+            width: 100%;
+            aspect-ratio: 16/9;
+            background: #0f172a;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            border: 1px dashed var(--border-color);
+        }
+
+        .paywall-right {
+            flex: 1;
+            background: #0a0f1e;
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-left: 1px solid var(--border-color);
+        }
+
+        .price-tag {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .price-tag h2 {
+            font-size: 3rem;
+            color: white;
+        }
+
+        .price-tag p {
+            color: var(--text-muted);
+        }
+
+        .logout-link {
+            margin-top: 20px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .paywall-container {
+                flex-direction: column;
+            }
+
+            .paywall-right {
+                border-left: none;
+                border-top: 1px solid var(--border-color);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="paywall-container">
+        <!-- Lado izquierdo: El valor -->
+        <div class="paywall-left">
+            <h1>Desbloquea tu potencial en Spins</h1>
+            <p>Has llegado al límite de tu prueba. Para seguir entrenando y dominar tus decisiones preflop, activa tu
+                suscripción.</p>
+
+            <ul class="paywall-features">
+                <li>Acceso ilimitado a todos los escenarios.</li>
+                <li>Estadísticas avanzadas y seguimiento de rachas.</li>
+                <li>7 días de prueba GRATIS.</li>
+                <li>Cancela cuando quieras desde tu perfil.</li>
+            </ul>
+
+            <!-- Espacio para el video -->
+            <div class="video-placeholder">
+                <p>[Aquí irá tu video de ventas]</p>
+            </div>
+        </div>
+
+        <!-- Lado derecho: El botón de pago -->
+        <div class="paywall-right">
+            <div class="price-tag">
+                <h2>10€<span style="font-size: 1.5rem; color: var(--text-muted);">/mes</span></h2>
+                <p>o 99€/año (ahorra 2 meses)</p>
+            </div>
+
+            <!-- CÓDIGO DE STRIPE QUE ME PASSTE -->
+            <stripe-buy-button buy-button-id="buy_btn_1UhoASJDJDoqGn9laReUHWBn"
+                publishable-key="pk_test_51Ug6jDJDJDoqGn9llRI43MZamBdwYtBrfqKhkdxhplMDFhFfWoZZ9CKTHkQkVf5GsiJSSZdJ09dgMep36SoWajnF00PDtbzYHj">
+            </stripe-buy-button>
+
+            <p class="logout-link" onclick="handleLogout()">Cerrar sesión</p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="/landing/supabase.js"></script>
+    <script>
+        // Si cierran sesión, los devolvemos a la landing
+        async function handleLogout() {
+            await signOut();
+        }
+    </script>
+</body>
+
+</html>

@@ -13,7 +13,19 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     console.log("✅ Usuario autenticado:", session.user.email);
 
-    // 2. Cargamos las dependencias en orden (usando promesas)
+    // 2. Verificamos el estado de la suscripción en la base de datos
+    const profile = await getUserProfile();
+
+    // Si el perfil no existe, o el status no es 'active' o 'trialing', lo mandamos al paywall
+    if (!profile || (profile.subscription_status !== 'active' && profile.subscription_status !== 'trialing')) {
+        console.log("⚠️ Suscripción no activa. Redirigiendo al Paywall...");
+        window.location.href = '/app/paywall.html';
+        return;
+    }
+
+    console.log("✅ Suscripción activa. Cargando la app...");
+
+    // 3. Cargamos las dependencias (Promesas para asegurar el orden)
     const loadScript = (src) => {
         return new Promise((resolve, reject) => {
             const script = document.createElement('script');
@@ -25,22 +37,14 @@ document.addEventListener('DOMContentLoaded', async () => {
     };
 
     try {
-        // Cargamos scenarios y filters primero (datos)
         await loadScript('/app/scenarios.js');
         await loadScript('/app/filters.js');
-
-        // Luego cargamos la lógica principal de la app
         await loadScript('/app/app.js');
 
-        console.log("✅ Scripts cargados. Iniciando app...");
-
-        // 3. Una vez cargado todo, llamamos a initApp
         if (typeof initApp === 'function') {
             initApp();
-        } else {
-            console.error("❌ La función initApp no está definida en app.js");
         }
     } catch (error) {
-        console.error("❌ Error al cargar los scripts de la app:", error);
+        console.error("❌ Error al cargar los scripts:", error);
     }
 });

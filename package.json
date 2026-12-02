@@ -1,0 +1,8 @@
+{
+  "devDependencies": {
+    "supabase": "^3.5.0"
+  },
+  "dependencies": {
+    "@stripe/cli": "^1.55.17"
+  }
+}
