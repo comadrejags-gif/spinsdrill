@@ -3,6 +3,7 @@ let currentScenario = null;
 let timerInterval = null;
 let timeLeft = 15;
 let sessionStats = { correct: 0, incorrect: 0, timeout: 0 };
+let chronoInterval = null;
 
 // Estructura de datos
 let session = {
@@ -268,9 +269,28 @@ function startSession() {
         startTime: new Date(),
         endTime: null
     };
+
+    // Iniciar cronómetro visual
+    clearInterval(chronoInterval);
+    chronoInterval = setInterval(updateChrono, 1000);
+}
+
+function updateChrono() {
+    if (!session.startTime) return;
+    const now = new Date();
+    const diffMs = now - session.startTime;
+    const diffSec = Math.floor(diffMs / 1000);
+    const mins = Math.floor(diffSec / 60).toString().padStart(2, '0');
+    const secs = (diffSec % 60).toString().padStart(2, '0');
+
+    const chronoEl = document.getElementById('chrono-display');
+    if (chronoEl) {
+        chronoEl.textContent = `${mins}:${secs}`;
+    }
 }
 
 async function endSession() {
+    clearInterval(chronoInterval); // Detener cronómetro
     session.endTime = new Date();
     const durationMs = session.endTime - session.startTime;
     const durationSec = Math.round(durationMs / 1000);
