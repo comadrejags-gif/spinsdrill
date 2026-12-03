@@ -287,6 +287,19 @@ function updateChrono() {
     if (chronoEl) {
         chronoEl.textContent = `${mins}:${secs}`;
     }
+
+    // --- BASE PARA FUTURAS ANIMACIONES ---
+    // Aquí es donde luego pondremos las animaciones de hitos
+    if (diffSec === 300) { // 5 minutos
+        console.log("🏆 ¡Hito alcanzado: 5 minutos!");
+        // showMilestoneAnimation('5min');
+    }
+    if (diffSec === 600) { // 10 minutos
+        console.log("🏆 ¡Hito alcanzado: 10 minutos!");
+    }
+    if (diffSec === 900) { // 15 minutos
+        console.log("🏆 ¡Hito alcanzado: 15 minutos!");
+    }
 }
 
 async function endSession() {
@@ -318,9 +331,12 @@ async function endSession() {
                     p_duration_seconds: durationSec // Variable que ya tienes calculada en endSession
                 });
 
-            if (!streakError && streakData && streakData[0].is_new_day) {
+            if (streakData && streakData[0].is_new_day) {
                 console.log(`🔥 ¡Racha actualizada! Llevas ${streakData[0].current_streak} días.`);
             }
+
+            // Recargar los datos visuales desde la nube
+            await loadCloudStats();
         }
         // 3. Enviar a Supabase
         await updateUserProfile({
