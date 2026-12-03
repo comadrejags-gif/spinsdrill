@@ -74,12 +74,17 @@ async function loadCloudStats() {
         // Actualizar racha
         const streakEl = document.getElementById('streak-display');
         if (streakEl) {
-            const current = profile.current_streak || 0;
-            const record = profile.longest_streak || 0;
-            streakEl.innerHTML = `🔥 Racha: ${current} días <span style="font-size: 0.9rem; color: #94a3b8; font-weight: normal;">(Récord: ${record})</span>`;
+            streakEl.innerHTML = `🔥 Racha: ${profile.current_streak || 0} días <span style="font-size: 0.9rem; color: #94a3b8;">(Récord: ${profile.longest_streak || 0})</span>`;
         }
-        console.log("Datos cargados de la nube:", profile);
-        // ... (aquí puedes actualizar otras estadísticas si quieres) ...
+
+        // Actualizar estadísticas (esto reemplaza el contenido del localStorage)
+        if (statsSummary) {
+            statsSummary.innerHTML = `
+                <p>Manos vistas: ${profile.total_hands || 0}</p>
+                <p>Correctas: ${profile.correct_hands || 0}</p>
+                <p>Tiempo total: ${formatTime(profile.total_time_seconds || 0)}</p>
+            `;
+        }
     }
 }
 
@@ -284,11 +289,14 @@ async function endSession() {
         const newCorrectHands = (profile?.correct_hands || 0) + session.correct;
         const newTotalTime = (profile?.total_time_seconds || 0) + durationSec;
 
-        // Actualizar la racha del usuario
+        // Actualizar la racha del usuario (solo si practicó >= 5 min)
         const user = await window.supabaseClient.auth.getUser();
         if (user.data.user) {
             const { data: streakData, error: streakError } = await window.supabaseClient
-                .rpc('update_training_streak', { p_user_id: user.data.user.id });
+                .rpc('update_training_streak', {
+                    p_user_id: user.data.user.id,
+                    p_duration_seconds: durationSec // Variable que ya tienes calculada en endSession
+                });
 
             if (!streakError && streakData && streakData[0].is_new_day) {
                 console.log(`🔥 ¡Racha actualizada! Llevas ${streakData[0].current_streak} días.`);
