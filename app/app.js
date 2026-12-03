@@ -43,7 +43,6 @@ function detectDuplicates() {
     const duplicates = [];
 
     scenarios.forEach(s => {
-        // Creamos una clave única que representa la esencia del escenario
         const key = [
             s.heroPosition,
             s.stacks.join('-'),
@@ -72,18 +71,41 @@ function detectDuplicates() {
 async function loadCloudStats() {
     const profile = await getUserProfile();
     if (profile) {
-        // Actualizar racha
+        // 1. Actualizar racha
         const streakEl = document.getElementById('streak-display');
         if (streakEl) {
-            streakEl.innerHTML = `🔥 Racha: ${profile.current_streak || 0} días <span style="font-size: 0.9rem; color: #94a3b8;">(Récord: ${profile.longest_streak || 0})</span>`;
+            streakEl.innerHTML = `🔥 Racha: ${profile.current_streak || 0} días <span style="font-size: 0.9rem; color: #94a3b8; font-weight: normal;">(Récord: ${profile.longest_streak || 0})</span>`;
         }
 
-        // Actualizar estadísticas (esto reemplaza el contenido del localStorage)
+        // 2. Actualizar el resumen de estadísticas con los datos de la nube
         if (statsSummary) {
+            const totalHands = profile.total_hands || 0;
+            const totalCorrect = profile.correct_hands || 0;
+            const totalTime = profile.total_time_seconds || 0;
+            const accuracy = totalHands > 0 ? Math.round((totalCorrect / totalHands) * 100) : 0;
+
+            // Contamos las sesiones locales (esto podríamos pasarlo a Supabase en el futuro)
+            const totalSessions = sessionsHistory.length;
+
             statsSummary.innerHTML = `
-                <p>Manos vistas: ${profile.total_hands || 0}</p>
-                <p>Correctas: ${profile.correct_hands || 0}</p>
-                <p>Tiempo total: ${formatTime(profile.total_time_seconds || 0)}</p>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; text-align: left; padding: 10px;">
+                    <div>
+                        <p style="color: #94a3b8; font-size: 0.85rem; margin-bottom: 2px;">Manos vistas</p>
+                        <p style="font-size: 1.2rem; font-weight: bold; margin: 0;">${totalHands}</p>
+                    </div>
+                    <div>
+                        <p style="color: #94a3b8; font-size: 0.85rem; margin-bottom: 2px;">Precisión</p>
+                        <p style="font-size: 1.2rem; font-weight: bold; margin: 0; color: ${accuracy >= 70 ? '#4ade80' : '#f87171'};">${accuracy}%</p>
+                    </div>
+                    <div>
+                        <p style="color: #94a3b8; font-size: 0.85rem; margin-bottom: 2px;">Tiempo total</p>
+                        <p style="font-size: 1.2rem; font-weight: bold; margin: 0;">${formatTime(totalTime)}</p>
+                    </div>
+                    <div>
+                        <p style="color: #94a3b8; font-size: 0.85rem; margin-bottom: 2px;">Sesiones</p>
+                        <p style="font-size: 1.2rem; font-weight: bold; margin: 0;">${totalSessions}</p>
+                    </div>
+                </div>
             `;
         }
     }
@@ -93,8 +115,6 @@ function loadHistory() {
     const stored = localStorage.getItem('spinsdrill_sessions');
     sessionsHistory = stored ? JSON.parse(stored) : [];
 }
-
-loadHistory();
 
 // Cargar un escenario aleatorio
 function loadRandomScenario() {
@@ -114,10 +134,11 @@ function renderTable() {
     positions.forEach(pos => {
         const isHero = pos === currentScenario.heroPosition;
         const stack = currentScenario.stacks[positions.indexOf(pos)];
-        const bb = Math.round(stack / (currentScenario.bigBlind || 20)); // ciega grande
+        const bb = Math.round(stack / (currentScenario.bigBlind || 20));
         let cardsHtml = '';
-        // Si el stack es 0, este asiento no participa (eliminado en HU)
-        if (stack === 0) return; // saltamos este asiento
+
+        if (stack === 0) return;
+
         if (isHero) {
             cardsHtml = currentScenario.heroCards.map(card => {
                 let rank = card.rank || card;
@@ -127,7 +148,7 @@ function renderTable() {
                 if (suit) {
                     const symbols = { hearts: '♥', diamonds: '♦', clubs: '♣', spades: '♠' };
                     suitSymbol = symbols[suit];
-                    suitClass = suit; // Guardamos el palo para usarlo como clase
+                    suitClass = suit;
                 }
                 return `<span class="card" data-suit="${suitClass}">${rank}${suitSymbol}</span>`;
             }).join('');
@@ -135,7 +156,6 @@ function renderTable() {
             cardsHtml = `<span class="card back">?</span><span class="card back">?</span>`;
         }
 
-        // Determinar clase de acción previa
         let actionClass = '';
         if (!isHero) {
             const actionObj = currentScenario.actions.find(a => a.position === pos);
@@ -165,11 +185,9 @@ function renderTable() {
     });
     tableDiv.innerHTML = html;
 
-    // Mostrar ciegas actuales
     const sb = (currentScenario.bigBlind || 20) / 2;
     const blindsInfo = `Blinds: ${sb}/${currentScenario.bigBlind || 20}`;
     feedbackDiv.innerHTML += `<p><strong>${blindsInfo}</strong></p>`;
-    // Mostrar texto de acción previa
     feedbackDiv.innerHTML = `<p><strong>Acción previa:</strong> ${currentScenario.actionSequenceText}</p>`;
 }
 
@@ -180,7 +198,6 @@ function formatStack(chips) {
     return chips.toString();
 }
 
-// Temporizador
 function resetTimer() {
     clearInterval(timerInterval);
     timeLeft = 15;
@@ -201,14 +218,12 @@ function resetTimer() {
 }
 
 function handleTimeout() {
-    // Si el modal estaba abierto, lo cerramos
     session.timeout++;
     raiseModal.classList.add('hidden');
     feedbackDiv.innerHTML += '<p class="timeout">⏱️ Tiempo agotado. ¡Más rápido la próxima!</p>';
     setTimeout(loadRandomScenario, 3000);
 }
 
-// Manejar clics en botones
 actionsDiv.addEventListener('click', (e) => {
     if (e.target.tagName !== 'BUTTON') return;
     const action = e.target.dataset.action;
@@ -216,8 +231,8 @@ actionsDiv.addEventListener('click', (e) => {
 });
 
 function evaluateAction(action) {
-    raiseModal.classList.add('hidden'); // por si el usuario eligió una opción
-    clearInterval(timerInterval); // detenemos el temporizador al evaluar
+    raiseModal.classList.add('hidden');
+    clearInterval(timerInterval);
     const isValid = currentScenario.validActions.includes(action);
     if (isValid) {
         session.correct++;
@@ -234,8 +249,7 @@ function evaluateAction(action) {
 function handleUserAction(action) {
     if (action === 'raise') {
         raiseModal.classList.remove('hidden');
-
-        const bb = currentScenario.bigBlind || 20; // si no hay bigBlind, usamos 20
+        const bb = currentScenario.bigBlind || 20;
         document.querySelector('[data-raise="2bb"]').textContent = `2bb (${bb * 2})`;
         document.querySelector('[data-raise="3bb"]').textContent = `3bb (${bb * 3})`;
         document.querySelector('[data-raise="allin"]').textContent = `All‑in`;
@@ -259,7 +273,6 @@ cancelRaiseBtn.addEventListener('click', () => {
     raiseModal.classList.add('hidden');
 });
 
-// Reinicia los contadores de la sesión
 function startSession() {
     session = {
         totalQuestions: 0,
@@ -270,7 +283,6 @@ function startSession() {
         endTime: null
     };
 
-    // Iniciar cronómetro visual
     clearInterval(chronoInterval);
     chronoInterval = setInterval(updateChrono, 1000);
 }
@@ -288,22 +300,19 @@ function updateChrono() {
         chronoEl.textContent = `${mins}:${secs}`;
     }
 
-    // --- BASE PARA FUTURAS ANIMACIONES ---
-    // Aquí es donde luego pondremos las animaciones de hitos
-    if (diffSec === 300) { // 5 minutos
+    if (diffSec === 300) {
         console.log("🏆 ¡Hito alcanzado: 5 minutos!");
-        // showMilestoneAnimation('5min');
     }
-    if (diffSec === 600) { // 10 minutos
+    if (diffSec === 600) {
         console.log("🏆 ¡Hito alcanzado: 10 minutos!");
     }
-    if (diffSec === 900) { // 15 minutos
+    if (diffSec === 900) {
         console.log("🏆 ¡Hito alcanzado: 15 minutos!");
     }
 }
 
 async function endSession() {
-    clearInterval(chronoInterval); // Detener cronómetro
+    clearInterval(chronoInterval);
     session.endTime = new Date();
     const durationMs = session.endTime - session.startTime;
     const durationSec = Math.round(durationMs / 1000);
@@ -312,70 +321,40 @@ async function endSession() {
     sessionsHistory.push(sessionToSave);
     localStorage.setItem('spinsdrill_sessions', JSON.stringify(sessionsHistory));
 
-    // --- NUEVA LÓGICA PARA SUPABASE ---
     try {
-        // 1. Obtener datos actuales del usuario
         let profile = await getUserProfile();
 
-        // 2. Calcular los nuevos totales
         const newTotalHands = (profile?.total_hands || 0) + session.totalQuestions;
         const newCorrectHands = (profile?.correct_hands || 0) + session.correct;
         const newTotalTime = (profile?.total_time_seconds || 0) + durationSec;
 
-        // Actualizar la racha del usuario (solo si practicó >= 5 min)
         const user = await window.supabaseClient.auth.getUser();
         if (user.data.user) {
             const { data: streakData, error: streakError } = await window.supabaseClient
                 .rpc('update_training_streak', {
                     p_user_id: user.data.user.id,
-                    p_duration_seconds: durationSec // Variable que ya tienes calculada en endSession
+                    p_duration_seconds: durationSec
                 });
 
             if (streakData && streakData[0].is_new_day) {
                 console.log(`🔥 ¡Racha actualizada! Llevas ${streakData[0].current_streak} días.`);
             }
-
-            // Recargar los datos visuales desde la nube
-            await loadCloudStats();
         }
-        // 3. Enviar a Supabase
+
         await updateUserProfile({
             total_hands: newTotalHands,
             correct_hands: newCorrectHands,
             total_time_seconds: newTotalTime
         });
 
+        // Recargamos los datos de la nube para que la pantalla de inicio se actualice
+        await loadCloudStats();
+
     } catch (error) {
         console.error("No se pudo guardar en la nube, pero se guardó en local:", error);
     }
-    // ---------------------------------
 
-    startSession(); // Reiniciamos la sesión local
-}
-function displayStatsSummary() {
-    const totalSessions = sessionsHistory.length;
-    const totalDurationSec = sessionsHistory.reduce((sum, s) => sum + s.durationSec, 0);
-    const totalCorrect = sessionsHistory.reduce((sum, s) => sum + s.correct, 0);
-    const totalIncorrect = sessionsHistory.reduce((sum, s) => sum + s.incorrect, 0);
-    const totalTimeout = sessionsHistory.reduce((sum, s) => sum + s.timeout, 0);
-    const totalQuestions = totalCorrect + totalIncorrect + totalTimeout;
-
-    let shortest = null, longest = null;
-    sessionsHistory.forEach(s => {
-        if (!shortest || s.durationSec < shortest.durationSec) shortest = s;
-        if (!longest || s.durationSec > longest.durationSec) longest = s;
-    });
-
-    statsSummary.innerHTML = `
-    <p>Sesiones: ${totalSessions}</p>
-    <p>Tiempo total: ${formatTime(totalDurationSec)}</p>
-    <p>Sesión más corta: ${shortest ? formatTime(shortest.durationSec) : '--'}</p>
-    <p>Sesión más larga: ${longest ? formatTime(longest.durationSec) : '--'}</p>
-    <p>Manos vistas: ${totalQuestions}</p>
-    <p>Correctas: ${totalCorrect}</p>
-    <p>Incorrectas: ${totalIncorrect}</p>
-    <p>Timeouts: ${totalTimeout}</p>
-  `;
+    startSession();
 }
 
 function formatTime(sec) {
@@ -384,13 +363,11 @@ function formatTime(sec) {
     return `${mins}m ${secs}s`;
 }
 
-// ... (todo el código de tus funciones se queda igual) ...
-
 // ==========================================
-// FUNCIÓN DE INICIALIZACIÓN (Será llamada desde init.js)
+// FUNCIÓN DE INICIALIZACIÓN (Llamada desde init.js)
 // ==========================================
 async function initApp() {
-    // 1. Cargar historial local y estadísticas
+    // 1. Cargar historial local y estadísticas de la nube
     loadHistory();
     await loadCloudStats();
 
@@ -398,8 +375,7 @@ async function initApp() {
     homeScreen.classList.remove('hidden');
     practiceScreen.classList.add('hidden');
 
-    // 3. Mostrar estadísticas
-    displayStatsSummary();
+    // 3. Detectar duplicados en consola
     detectDuplicates();
 
     // 4. Asignar eventos a los botones
@@ -408,16 +384,14 @@ async function initApp() {
         homeScreen.classList.add('hidden');
         practiceScreen.classList.remove('hidden');
 
-        // Pequeño retraso para que el navegador dibuje la mesa
         setTimeout(() => {
             loadRandomScenario();
         }, 100);
     };
 
-    endBtn.onclick = () => {
-        endSession();
+    endBtn.onclick = async () => {
+        await endSession(); // Ahora es asíncrono y espera a que se guarde y recarguen los datos
         practiceScreen.classList.add('hidden');
         homeScreen.classList.remove('hidden');
-        displayStatsSummary();
     };
 }
