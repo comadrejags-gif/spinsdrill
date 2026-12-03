@@ -71,11 +71,15 @@ function detectDuplicates() {
 async function loadCloudStats() {
     const profile = await getUserProfile();
     if (profile) {
-        // Aquí actualizamos el HTML con los datos reales
+        // Actualizar racha
+        const streakEl = document.getElementById('streak-display');
+        if (streakEl) {
+            const current = profile.current_streak || 0;
+            const record = profile.longest_streak || 0;
+            streakEl.innerHTML = `🔥 Racha: ${current} días <span style="font-size: 0.9rem; color: #94a3b8; font-weight: normal;">(Récord: ${record})</span>`;
+        }
         console.log("Datos cargados de la nube:", profile);
-
-        // Ejemplo: Si tienes un div con id="stat-total-hands", lo actualizas
-        // document.getElementById('stat-total-hands').textContent = profile.total_hands;
+        // ... (aquí puedes actualizar otras estadísticas si quieres) ...
     }
 }
 
@@ -280,8 +284,16 @@ async function endSession() {
         const newCorrectHands = (profile?.correct_hands || 0) + session.correct;
         const newTotalTime = (profile?.total_time_seconds || 0) + durationSec;
 
-        // (Aquí podríamos calcular la racha más adelante)
+        // Actualizar la racha del usuario
+        const user = await window.supabaseClient.auth.getUser();
+        if (user.data.user) {
+            const { data: streakData, error: streakError } = await window.supabaseClient
+                .rpc('update_training_streak', { p_user_id: user.data.user.id });
 
+            if (!streakError && streakData && streakData[0].is_new_day) {
+                console.log(`🔥 ¡Racha actualizada! Llevas ${streakData[0].current_streak} días.`);
+            }
+        }
         // 3. Enviar a Supabase
         await updateUserProfile({
             total_hands: newTotalHands,

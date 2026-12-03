@@ -3,6 +3,7 @@
     "supabase": "^3.5.0"
   },
   "dependencies": {
-    "@stripe/cli": "^1.55.17"
+    "@stripe/cli": "^1.55.17",
+    "@vercel/analytics": "^2.0.1"
   }
 }
