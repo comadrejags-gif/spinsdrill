@@ -4,6 +4,7 @@ let timerInterval = null;
 let timeLeft = 15;
 let sessionStats = { correct: 0, incorrect: 0, timeout: 0 };
 let chronoInterval = null;
+let cloudScenarios = [];
 
 // Estructura de datos
 let session = {
@@ -111,6 +112,34 @@ async function loadCloudStats() {
     }
 }
 
+async function loadScenariosFromCloud() {
+    const { data, error } = await window.supabaseClient
+        .from('scenarios')
+        .select('*');
+
+    if (error) {
+        console.error("❌ Error cargando escenarios:", error);
+        return;
+    }
+
+    // Mapeamos los datos de la tabla SQL al formato que espera tu app
+    cloudScenarios = data.map(s => ({
+        id: s.id,
+        gameType: s.game_type,
+        heroPosition: s.hero_position,
+        stacks: s.stacks,
+        bigBlind: s.big_blind,
+        heroCards: s.hero_cards,
+        actions: s.actions,
+        situation: s.situation,
+        actionSequenceText: s.action_sequence_text,
+        validActions: s.valid_actions,
+        explanation: s.explanation
+    }));
+
+    console.log(`✅ ${cloudScenarios.length} escenarios cargados desde la nube.`);
+}
+
 function loadHistory() {
     const stored = localStorage.getItem('spinsdrill_sessions');
     sessionsHistory = stored ? JSON.parse(stored) : [];
@@ -118,10 +147,19 @@ function loadHistory() {
 
 // Cargar un escenario aleatorio
 function loadRandomScenario() {
+    // Si no hay escenarios en la nube, no podemos cargar nada
+    if (!cloudScenarios || cloudScenarios.length === 0) {
+        console.error("No hay escenarios cargados en la nube.");
+        return;
+    }
+
     session.totalQuestions++;
     actionsDiv.classList.remove('disabled');
-    const randomIndex = Math.floor(Math.random() * scenarios.length);
-    currentScenario = scenarios[randomIndex];
+
+    // Elegimos un escenario de la nube
+    const randomIndex = Math.floor(Math.random() * cloudScenarios.length);
+    currentScenario = cloudScenarios[randomIndex];
+
     renderTable();
     resetTimer();
     feedbackDiv.innerHTML = '';
@@ -371,7 +409,10 @@ async function initApp() {
     loadHistory();
     await loadCloudStats();
 
-    // 2. Asegurarnos de que las pantallas están en su sitio
+    // 2.1 Cargar los escenarios desde Supabase
+    await loadScenariosFromCloud();
+
+    // 2.2 Asegurarnos de que las pantallas están en su sitio
     homeScreen.classList.remove('hidden');
     practiceScreen.classList.add('hidden');
 
