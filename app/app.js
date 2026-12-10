@@ -39,35 +39,6 @@ const actionTypeToClass = {
     'pending': 'pending'
 };
 
-function detectDuplicates() {
-    const seen = new Map();
-    const duplicates = [];
-
-    scenarios.forEach(s => {
-        const key = [
-            s.heroPosition,
-            s.stacks.join('-'),
-            s.heroCards.map(c => `${c.rank}${c.suit}`).join(''),
-            s.actions.map(a => `${a.position}:${a.type}`).join(',')
-        ].join('|');
-
-        if (seen.has(key)) {
-            duplicates.push({ original: seen.get(key), duplicado: s.id });
-        } else {
-            seen.set(key, s.id);
-        }
-    });
-
-    if (duplicates.length === 0) {
-        console.log('✅ No hay escenarios duplicados.');
-    } else {
-        console.warn('⚠️ Escenarios duplicados encontrados:');
-        duplicates.forEach(d => {
-            console.warn(`  - Escenario id ${d.duplicado} es duplicado del id ${d.original}`);
-        });
-    }
-    return duplicates;
-}
 
 async function loadCloudStats() {
     const profile = await getUserProfile();
@@ -409,15 +380,13 @@ async function initApp() {
     loadHistory();
     await loadCloudStats();
 
-    // 2.1 Cargar los escenarios desde Supabase
+    // 2 Cargar los escenarios desde Supabase
     await loadScenariosFromCloud();
 
-    // 2.2 Asegurarnos de que las pantallas están en su sitio
+    // 3 Asegurarnos de que las pantallas están en su sitio
     homeScreen.classList.remove('hidden');
     practiceScreen.classList.add('hidden');
 
-    // 3. Detectar duplicados en consola
-    detectDuplicates();
 
     // 4. Asignar eventos a los botones
     startBtn.onclick = () => {
