@@ -343,13 +343,19 @@
     </footer>
 
     <!-- SCRIPTS -->
+    <!-- 1. Primero el SDK de Supabase (la librería base) -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- 2. Luego tu archivo de configuración de Supabase -->
+    <script src="/landing/supabase.js"></script>
+
+    <!-- 3. Luego los escenarios de la demo -->
     <script src="/landing/scenarios.js"></script>
+
+    <!-- 4. Finalmente, la lógica de la landing y la demo -->
     <script src="/landing/i18n.js"></script>
     <script src="/landing/landing.js"></script>
     <script src="/landing/demo.js"></script>
-    <script src="/landing/supabase.js"></script>
-    <!-- Supabase SDK -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </body>
 
 </html>
