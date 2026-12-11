@@ -155,7 +155,6 @@ a {
    ========================================== */
 .hero {
     padding: 160px 0 80px 0;
-    /* padding-top para compensar el header fixed */
     text-align: center;
 }
 
@@ -252,7 +251,6 @@ a {
 
     .btn-text {
         display: none;
-        /* Ocultar "Entrar" en móvil para ahorrar espacio */
     }
 
     .hero-ctas {
@@ -270,9 +268,7 @@ a {
    ========================================== */
 .demo-section {
     padding: 100px 0;
-    /* Más espacio arriba y abajo */
     background: #151e33;
-    /* Un tono un poco más claro que el fondo general, pero más oscuro que el bg-card */
     border-top: 1px solid rgba(255, 255, 255, 0.05);
     border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 }
@@ -287,7 +283,6 @@ a {
     font-weight: 800;
     margin-bottom: 15px;
     color: var(--text-light);
-    /* Añadimos un truco para que el fondo no pise el texto */
     position: relative;
     z-index: 1;
 }
@@ -302,13 +297,11 @@ a {
     position: relative;
     max-width: 700px;
     margin: 40px auto 0 auto;
-    /* Un poco de margen superior para que respire */
     width: 100%;
 }
 
 #demo-table-container {
     position: relative;
-    /* Crucial: no absolute */
     width: 100%;
     aspect-ratio: 700 / 380;
     background: radial-gradient(ellipse at center, #2a7a4d 0%, var(--table-green, #1a5c3a) 60%, #0f3d24 100%);
@@ -369,7 +362,6 @@ a {
 
 #demo-feedback {
     min-height: 100px;
-    /* Espacio reservado para el feedback */
     margin-top: 20px;
     font-size: 0.95rem;
     text-align: left;
@@ -409,7 +401,6 @@ a {
     align-items: center;
     justify-content: center;
     border-radius: 50%;
-    /* Mantiene la forma de la mesa */
     z-index: 10;
 }
 
@@ -828,11 +819,8 @@ section h2 {
 
 .mascot-img {
     height: 120px;
-    /* Ajusta este tamaño según cómo sea tu mascota */
     width: auto;
-    /* Efecto de flotación */
     animation: float 3s ease-in-out infinite;
-    /* Sombra suave para que destaque del fondo oscuro */
     filter: drop-shadow(0 10px 15px rgba(249, 115, 22, 0.2));
 }
 
@@ -847,5 +835,58 @@ section h2 {
 
     100% {
         transform: translateY(0px);
+    }
+}
+
+/* ==========================================
+   RESPONSIVE MÓVIL (Demo)
+   ========================================== */
+@media (max-width: 600px) {
+    #demo-table-container .seat {
+        width: 80px !important;
+        padding: 6px !important;
+        border-radius: 8px;
+    }
+
+    #demo-table-container .card {
+        width: 24px;
+        height: 34px;
+        font-size: 0.8rem;
+        border-radius: 4px;
+    }
+
+    #demo-table-container .position {
+        font-size: 0.7rem;
+    }
+
+    #demo-table-container .stack {
+        font-size: 0.65rem;
+        padding: 2px 4px;
+    }
+
+    #demo-table-container .action-badge {
+        font-size: 0.55rem;
+        padding: 1px 4px;
+    }
+
+    /* Reposicionar asientos para móvil */
+    .seat[data-position="SB"] {
+        left: 5% !important;
+        top: 10px !important;
+    }
+
+    .seat[data-position="BB"] {
+        right: 5% !important;
+        top: 10px !important;
+    }
+
+    .seat[data-position="BTN"] {
+        bottom: 10px !important;
+    }
+
+    #demo-actions button {
+        padding: 8px 14px;
+        font-size: 0.8rem;
+        min-width: 60px;
     }
 }

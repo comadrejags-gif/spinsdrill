@@ -7,18 +7,15 @@ document.addEventListener('DOMContentLoaded', async () => {
     const session = await checkAuth();
 
     if (!session) {
+        // Si NO hay sesión, va al login (aquí puede registrarse)
         window.location.href = '/app/login.html';
         return;
     }
 
-    console.log("✅ Usuario autenticado:", session.user.email);
-
-    // 2. Verificamos el estado de la suscripción en la base de datos
+    // 2. Si HAY sesión, verificamos la suscripción
     const profile = await getUserProfile();
-
-    // Si el perfil no existe, o el status no es 'active' o 'trialing', lo mandamos al paywall
     if (!profile || (profile.subscription_status !== 'active' && profile.subscription_status !== 'trialing')) {
-        console.log("⚠️ Suscripción no activa. Redirigiendo al Paywall...");
+        // Si tiene sesión pero no está suscrito, va al paywall
         window.location.href = '/app/paywall.html';
         return;
     }
