@@ -23,13 +23,14 @@ const tableDiv = document.getElementById('table');
 const timerDiv = document.getElementById('timer');
 const actionsDiv = document.getElementById('actions');
 const feedbackDiv = document.getElementById('feedback');
-const raiseModal = document.getElementById('raise-modal');
-const cancelRaiseBtn = document.getElementById('cancel-raise');
 const homeScreen = document.getElementById('home-screen');
 const practiceScreen = document.getElementById('practice-screen');
 const startBtn = document.getElementById('start-practice');
 const endBtn = document.getElementById('end-practice');
 const statsSummary = document.getElementById('stats-summary');
+const visualFeedback = document.getElementById('visual-feedback');
+const visualIcon = document.getElementById('visual-icon');
+const btnCall = document.getElementById('btn-call');
 
 const actionTypeToClass = {
     'fold': 'folded',
@@ -39,24 +40,19 @@ const actionTypeToClass = {
     'pending': 'pending'
 };
 
-
 async function loadCloudStats() {
     const profile = await getUserProfile();
     if (profile) {
-        // 1. Actualizar racha
         const streakEl = document.getElementById('streak-display');
         if (streakEl) {
             streakEl.innerHTML = `🔥 Racha: ${profile.current_streak || 0} días <span style="font-size: 0.9rem; color: #94a3b8; font-weight: normal;">(Récord: ${profile.longest_streak || 0})</span>`;
         }
 
-        // 2. Actualizar el resumen de estadísticas con los datos de la nube
         if (statsSummary) {
             const totalHands = profile.total_hands || 0;
             const totalCorrect = profile.correct_hands || 0;
             const totalTime = profile.total_time_seconds || 0;
             const accuracy = totalHands > 0 ? Math.round((totalCorrect / totalHands) * 100) : 0;
-
-            // Contamos las sesiones locales (esto podríamos pasarlo a Supabase en el futuro)
             const totalSessions = sessionsHistory.length;
 
             statsSummary.innerHTML = `
@@ -93,7 +89,6 @@ async function loadScenariosFromCloud() {
         return;
     }
 
-    // Mapeamos los datos de la tabla SQL al formato que espera tu app
     cloudScenarios = data.map(s => ({
         id: s.id,
         gameType: s.game_type,
@@ -118,7 +113,6 @@ function loadHistory() {
 
 // Cargar un escenario aleatorio
 function loadRandomScenario() {
-    // Si no hay escenarios en la nube, no podemos cargar nada
     if (!cloudScenarios || cloudScenarios.length === 0) {
         console.error("No hay escenarios cargados en la nube.");
         return;
@@ -127,13 +121,28 @@ function loadRandomScenario() {
     session.totalQuestions++;
     actionsDiv.classList.remove('disabled');
 
-    // Elegimos un escenario de la nube
     const randomIndex = Math.floor(Math.random() * cloudScenarios.length);
     currentScenario = cloudScenarios[randomIndex];
 
     renderTable();
     resetTimer();
     feedbackDiv.innerHTML = '';
+
+    // Lógica para cambiar Call por Check
+    if (btnCall) {
+        const isHeroBB = currentScenario.heroPosition === 'BB';
+        const hasPreviousRaise = currentScenario.actions.some(a =>
+            (a.type === 'raise' || a.type === 'allin') && a.position !== 'BB'
+        );
+
+        if (isHeroBB && !hasPreviousRaise) {
+            btnCall.textContent = 'Check';
+            btnCall.dataset.action = 'check';
+        } else {
+            btnCall.textContent = 'Call';
+            btnCall.dataset.action = 'call';
+        }
+    }
 }
 
 // Dibujar la mesa con los datos del escenario
@@ -196,7 +205,6 @@ function renderTable() {
 
     const sb = (currentScenario.bigBlind || 20) / 2;
     const blindsInfo = `Blinds: ${sb}/${currentScenario.bigBlind || 20}`;
-    feedbackDiv.innerHTML += `<p><strong>${blindsInfo}</strong></p>`;
     feedbackDiv.innerHTML = `<p><strong>Acción previa:</strong> ${currentScenario.actionSequenceText}</p>`;
 }
 
@@ -228,7 +236,6 @@ function resetTimer() {
 
 function handleTimeout() {
     session.timeout++;
-    raiseModal.classList.add('hidden');
     feedbackDiv.innerHTML += '<p class="timeout">⏱️ Tiempo agotado. ¡Más rápido la próxima!</p>';
     setTimeout(loadRandomScenario, 3000);
 }
@@ -240,47 +247,43 @@ actionsDiv.addEventListener('click', (e) => {
 });
 
 function evaluateAction(action) {
-    raiseModal.classList.add('hidden');
     clearInterval(timerInterval);
     const isValid = currentScenario.validActions.includes(action);
+    const visualFeedback = document.getElementById('visual-feedback');
+    const visualIcon = document.getElementById('visual-icon');
+
     if (isValid) {
         session.correct++;
-        feedbackDiv.innerHTML += `<p class="correct">✅ Correcto: ${currentScenario.explanation}</p>`;
-        actionsDiv.classList.add('disabled');
+        visualIcon.textContent = '✅';
     } else {
         session.incorrect++;
-        feedbackDiv.innerHTML += `<p class="incorrect">❌ Incorrecto. ${currentScenario.explanation}</p>`;
-        actionsDiv.classList.add('disabled');
+        visualIcon.textContent = '❌';
     }
+
+    // Mostrar el icono gigante
+    visualFeedback.classList.remove('hidden');
+    actionsDiv.classList.add('disabled');
+
+    // Ocultar el icono y mostrar el texto después de 1.5 segundos
+    setTimeout(() => {
+        visualFeedback.classList.add('hidden');
+        if (isValid) {
+            feedbackDiv.innerHTML += `<p class="correct">✅ Correcto: ${currentScenario.explanation}</p>`;
+        } else {
+            feedbackDiv.innerHTML += `<p class="incorrect">❌ Incorrecto. ${currentScenario.explanation}</p>`;
+        }
+    }, 1500);
+
     setTimeout(loadRandomScenario, 5000);
 }
 
 function handleUserAction(action) {
     if (action === 'raise') {
-        raiseModal.classList.remove('hidden');
-        const bb = currentScenario.bigBlind || 20;
-        document.querySelector('[data-raise="2bb"]').textContent = `2bb (${bb * 2})`;
-        document.querySelector('[data-raise="3bb"]').textContent = `3bb (${bb * 3})`;
-        document.querySelector('[data-raise="allin"]').textContent = `All‑in`;
+        evaluateAction('raise');
         return;
     }
     evaluateAction(action);
 }
-
-raiseModal.addEventListener('click', (e) => {
-    const raiseType = e.target.dataset.raise;
-    if (!raiseType) return;
-    raiseModal.classList.add('hidden');
-    if (raiseType === 'allin') {
-        evaluateAction('allin');
-    } else {
-        evaluateAction('raise');
-    }
-});
-
-cancelRaiseBtn.addEventListener('click', () => {
-    raiseModal.classList.add('hidden');
-});
 
 function startSession() {
     session = {
@@ -356,7 +359,6 @@ async function endSession() {
             total_time_seconds: newTotalTime
         });
 
-        // Recargamos los datos de la nube para que la pantalla de inicio se actualice
         await loadCloudStats();
 
     } catch (error) {
@@ -372,23 +374,14 @@ function formatTime(sec) {
     return `${mins}m ${secs}s`;
 }
 
-// ==========================================
-// FUNCIÓN DE INICIALIZACIÓN (Llamada desde init.js)
-// ==========================================
 async function initApp() {
-    // 1. Cargar historial local y estadísticas de la nube
     loadHistory();
     await loadCloudStats();
-
-    // 2 Cargar los escenarios desde Supabase
     await loadScenariosFromCloud();
 
-    // 3 Asegurarnos de que las pantallas están en su sitio
     homeScreen.classList.remove('hidden');
     practiceScreen.classList.add('hidden');
 
-
-    // 4. Asignar eventos a los botones
     startBtn.onclick = () => {
         startSession();
         homeScreen.classList.add('hidden');
@@ -400,7 +393,7 @@ async function initApp() {
     };
 
     endBtn.onclick = async () => {
-        await endSession(); // Ahora es asíncrono y espera a que se guarde y recarguen los datos
+        await endSession();
         practiceScreen.classList.add('hidden');
         homeScreen.classList.remove('hidden');
     };

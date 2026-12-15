@@ -7,7 +7,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     const session = await checkAuth();
 
     if (!session) {
-        // Si NO hay sesión, va al login (aquí puede registrarse)
         window.location.href = '/app/login.html';
         return;
     }
@@ -15,14 +14,13 @@ document.addEventListener('DOMContentLoaded', async () => {
     // 2. Si HAY sesión, verificamos la suscripción
     const profile = await getUserProfile();
     if (!profile || (profile.subscription_status !== 'active' && profile.subscription_status !== 'trialing')) {
-        // Si tiene sesión pero no está suscrito, va al paywall
         window.location.href = '/app/paywall.html';
         return;
     }
 
     console.log("✅ Suscripción activa. Cargando la app...");
 
-    // 3. Cargamos las dependencias (Promesas para asegurar el orden)
+    // 3. Cargamos solo app.js (que ya carga los escenarios desde Supabase)
     const loadScript = (src) => {
         return new Promise((resolve, reject) => {
             const script = document.createElement('script');
@@ -34,7 +32,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     };
 
     try {
-        // Solo cargamos app.js (que ya carga los escenarios desde Supabase)
         await loadScript('/app/app.js');
 
         if (typeof initApp === 'function') {

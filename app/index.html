@@ -27,7 +27,6 @@
 
     <!-- Pantalla de práctica (oculta inicialmente) -->
     <div id="practice-screen" class="hidden">
-        <!-- Movemos el botón aquí adentro para que se oculte con la pantalla -->
         <button id="end-practice">Terminar práctica</button>
 
         <div id="app">
@@ -40,7 +39,7 @@
                 <!-- Los asientos se generan dinámicamente con JS -->
             </div>
 
-            <div id="timer">15</div> <!-- Cronómetro de sesión -->
+            <div id="timer">15</div>
             <div id="session-chrono"
                 style="font-size: 1.2rem; color: #94a3b8; margin-bottom: 10px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px;">
                 ⏱️ Tiempo de práctica: <span id="chrono-display">00:00</span>
@@ -48,36 +47,23 @@
 
             <div id="actions">
                 <button data-action="fold">Fold</button>
-                <button data-action="call">Call</button>
+                <button data-action="call" id="btn-call">Call</button>
                 <button data-action="raise">Raise</button>
                 <button data-action="allin">All-in</button>
+            </div>
+
+            <div id="visual-feedback" class="hidden">
+                <span id="visual-icon"></span>
             </div>
 
             <div id="feedback"></div>
         </div>
     </div>
 
-    <!-- Modal para elegir cantidad de raise -->
-    <div id="raise-modal" class="modal hidden">
-        <div class="modal-content">
-            <h3>Elige tu raise</h3>
-            <button data-raise="2bb">2bb</button>
-            <button data-raise="3bb">3bb</button>
-            <button data-raise="allin">All‑in</button>
-            <button id="cancel-raise">Cancelar</button>
-        </div>
-    </div>
-
     <!-- SCRIPTS -->
-    <!-- 1. Cargamos Supabase -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="/landing/supabase.js"></script>
-
-    <!-- 2. Cargamos nuestro archivo puente que hará el resto -->
     <script src="/app/init.js"></script>
-</body>
-
-</html>
 </body>
 
 </html>
