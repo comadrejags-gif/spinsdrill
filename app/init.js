@@ -34,8 +34,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     };
 
     try {
-        await loadScript('/app/scenarios.js');
-        await loadScript('/app/filters.js');
+        // Solo cargamos app.js (que ya carga los escenarios desde Supabase)
         await loadScript('/app/app.js');
 
         if (typeof initApp === 'function') {
