@@ -454,14 +454,9 @@ function openHandDetail(hand) {
             }
         }
 
-        const posStyles = {
-            BTN: 'bottom: 25px; left: 50%; transform: translateX(-50%); width: 120px;',
-            SB: 'top: 25px; left: 15%; width: 120px;',
-            BB: 'top: 25px; right: 15%; width: 120px;'
-        };
-
+        // Usamos las clases de posición que ya tienes definidas en styles.css
         html += `
-            <div class="seat ${actionClass}" data-position="${pos}" style="position: absolute; ${posStyles[pos]}">
+            <div class="seat ${actionClass}" data-position="${pos}">
                 <div class="position">${pos}</div>
                 <div class="cards">${cardsHtml}</div>
                 <div class="stack">${stack} (${bb}bb)</div>

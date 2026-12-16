@@ -578,3 +578,145 @@ header p {
     cursor: pointer;
     margin-top: 30px;
 }
+
+/* ==========================================
+   MODAL DE DETALLE DE MANO
+   ========================================== */
+.hand-detail-content {
+    position: relative;
+    max-width: 700px;
+    width: 95%;
+    padding: 30px;
+    background: var(--bg-card);
+    border-radius: 16px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+#hand-detail-table {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 700 / 380;
+    background: radial-gradient(ellipse at center, #2a7a4d 0%, var(--table-green) 60%, #0f3d24 100%);
+    border: 8px solid var(--table-border);
+    border-radius: 50%;
+    margin: 20px auto;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+/* Asegurar que los asientos dentro del modal se posicionen bien */
+#hand-detail-table .seat {
+    position: absolute;
+    width: clamp(100px, 18vw, 140px);
+    background: var(--seat-bg);
+    border-radius: 12px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    box-shadow: var(--shadow);
+}
+
+#hand-detail-table .seat.hero {
+    border: 2px solid var(--hero-border);
+    background: #1e2b3c;
+    box-shadow: 0 0 20px rgba(249, 115, 22, 0.3);
+}
+
+#hand-detail-table .seat.folded {
+    opacity: 0.4;
+    filter: grayscale(80%);
+}
+
+#hand-detail-table .seat.limped {
+    background: #14532d;
+    border: 2px solid #22c55e;
+}
+
+#hand-detail-table .seat.raised {
+    background: #78350f;
+    border: 2px solid #facc15;
+}
+
+#hand-detail-table .seat.allin {
+    background: #7f1d1d;
+    border: 2px solid #ef4444;
+}
+
+#hand-detail-table .seat.pending {
+    background: #1e293b;
+}
+
+#hand-detail-table .position {
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--accent-orange);
+}
+
+#hand-detail-table .stack {
+    font-size: 0.9rem;
+    color: #cbd5e1;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 4px 8px;
+    border-radius: 20px;
+}
+
+#hand-detail-table .cards {
+    display: flex;
+    gap: 6px;
+}
+
+#hand-detail-table .card {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 54px;
+    background: var(--card-bg);
+    border-radius: 6px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--card-black);
+}
+
+#hand-detail-table .card.back {
+    background: repeating-linear-gradient(45deg, #334155, #334155 4px, #1e293b 4px, #1e293b 8px);
+    color: transparent;
+    border: 1px solid #475569;
+}
+
+#hand-detail-table .card[data-suit="hearts"],
+#hand-detail-table .card[data-suit="diamonds"] {
+    color: var(--card-red);
+}
+
+#hand-detail-explanation {
+    text-align: left;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 8px;
+    color: var(--text-light);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin-top: 20px;
+}
+
+#close-hand-detail {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(0, 0, 0, 0.5);
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
