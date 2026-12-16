@@ -33,12 +33,13 @@ export default {
 
       if (customerEmail) {
         const { error } = await ctx.supabaseAdmin
-          .from('profiles')
-          .update({ 
-            subscription_status: 'active',
-            stripe_customer_id: customerId
-          })
-          .eq('email', customerEmail)
+  .from('profiles')
+  .update({ 
+    subscription_status: 'active',
+    stripe_customer_id: customerId,
+    has_used_trial: true // <-- MARCAR AL USUARIO
+  })
+  .eq('email', customerEmail);
 
         if (error) {
           console.error('❌ Error actualizando Supabase:', error)
