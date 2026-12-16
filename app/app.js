@@ -32,6 +32,14 @@ const statsSummary = document.getElementById('stats-summary');
 const visualFeedback = document.getElementById('visual-feedback');
 const visualIcon = document.getElementById('visual-icon');
 const btnCall = document.getElementById('btn-call');
+const resultsScreen = document.getElementById('results-screen');
+const resultsSummary = document.getElementById('results-summary');
+const resultsGrid = document.getElementById('results-grid');
+const backToHomeBtn = document.getElementById('back-to-home');
+const handDetailModal = document.getElementById('hand-detail-modal');
+const handDetailTable = document.getElementById('hand-detail-table');
+const handDetailExplanation = document.getElementById('hand-detail-explanation');
+const closeHandDetailBtn = document.getElementById('close-hand-detail');
 
 const actionTypeToClass = {
     'fold': 'folded',
@@ -388,6 +396,91 @@ function formatTime(sec) {
     return `${mins}m ${secs}s`;
 }
 
+function showResultsScreen() {
+    const total = session.history.length;
+    const correct = session.history.filter(h => h.correct).length;
+    resultsSummary.textContent = `Has acertado ${correct} de ${total} manos`;
+
+    resultsGrid.innerHTML = '';
+    session.history.forEach((hand, index) => {
+        const handDiv = document.createElement('div');
+        handDiv.className = `result-hand ${hand.correct ? 'correct' : 'incorrect'}`;
+        handDiv.dataset.index = index;
+
+        const cardsHtml = hand.scenario.heroCards.map(card => {
+            const symbols = { hearts: '♥', diamonds: '♦', clubs: '♣', spades: '♠' };
+            return `<span class="mini-card" data-suit="${card.suit}">${card.rank}${symbols[card.suit]}</span>`;
+        }).join('');
+
+        handDiv.innerHTML = `
+            <div class="mini-cards">${cardsHtml}</div>
+            <div class="result-icon">${hand.correct ? '✅' : '❌'}</div>
+        `;
+
+        handDiv.addEventListener('click', () => openHandDetail(hand));
+        resultsGrid.appendChild(handDiv);
+    });
+
+    practiceScreen.classList.add('hidden');
+    resultsScreen.classList.remove('hidden');
+}
+
+function openHandDetail(hand) {
+    const sc = hand.scenario;
+    const positions = ['BTN', 'SB', 'BB'];
+    let html = '';
+
+    positions.forEach(pos => {
+        const isHero = pos === sc.heroPosition;
+        const stack = sc.stacks[positions.indexOf(pos)];
+        if (stack === 0) return;
+
+        const bb = Math.round(stack / (sc.bigBlind || 20));
+        let cardsHtml = '';
+        if (isHero) {
+            cardsHtml = sc.heroCards.map(card => {
+                const symbols = { hearts: '♥', diamonds: '♦', clubs: '♣', spades: '♠' };
+                return `<span class="card" data-suit="${card.suit}">${card.rank}${symbols[card.suit]}</span>`;
+            }).join('');
+        } else {
+            cardsHtml = `<span class="card back">?</span><span class="card back">?</span>`;
+        }
+
+        let actionClass = isHero ? 'hero' : 'pending';
+        if (!isHero) {
+            const actionObj = (sc.actions || []).find(a => a.position === pos);
+            if (actionObj) {
+                actionClass = actionTypeToClass[actionObj.type] || 'pending';
+            }
+        }
+
+        const posStyles = {
+            BTN: 'bottom: 25px; left: 50%; transform: translateX(-50%); width: 120px;',
+            SB: 'top: 25px; left: 15%; width: 120px;',
+            BB: 'top: 25px; right: 15%; width: 120px;'
+        };
+
+        html += `
+            <div class="seat ${actionClass}" data-position="${pos}" style="position: absolute; ${posStyles[pos]}">
+                <div class="position">${pos}</div>
+                <div class="cards">${cardsHtml}</div>
+                <div class="stack">${stack} (${bb}bb)</div>
+            </div>
+        `;
+    });
+
+    handDetailTable.innerHTML = html;
+
+    const resultText = hand.correct ? '✅ Correcto' : '❌ Incorrecto';
+    handDetailExplanation.innerHTML = `
+        <p><strong>${resultText}</strong> - Tu acción: <em>${hand.userAction}</em></p>
+        <p><strong>Acción previa:</strong> ${sc.actionSequenceText || 'N/A'}</p>
+        <p><strong>Explicación:</strong> ${sc.explanation || 'Sin explicación disponible'}</p>
+    `;
+
+    handDetailModal.classList.remove('hidden');
+}
+
 async function initApp() {
     loadHistory();
     await loadCloudStats();
@@ -399,6 +492,7 @@ async function initApp() {
     startBtn.onclick = () => {
         startSession();
         homeScreen.classList.add('hidden');
+        resultsScreen.classList.add('hidden'); // <-- AÑADE ESTA LÍNEA
         practiceScreen.classList.remove('hidden');
 
         setTimeout(() => {
@@ -408,7 +502,15 @@ async function initApp() {
 
     endBtn.onclick = async () => {
         await endSession();
-        practiceScreen.classList.add('hidden');
+        showResultsScreen(); // <-- En lugar de ocultar practice y mostrar home
+    };
+
+    backToHomeBtn.onclick = () => {
+        resultsScreen.classList.add('hidden');
         homeScreen.classList.remove('hidden');
+    };
+
+    closeHandDetailBtn.onclick = () => {
+        handDetailModal.classList.add('hidden');
     };
 }
