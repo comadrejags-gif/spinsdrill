@@ -468,3 +468,113 @@ header p {
         opacity: 1;
     }
 }
+
+/* ==========================================
+   PANTALLA DE RESULTADOS
+   ========================================== */
+#results-screen {
+    width: 100%;
+    text-align: center;
+    padding: 20px;
+}
+
+#results-summary {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+}
+
+#results-grid {
+    display: grid;
+    /* 10 columnas en escritorio */
+    grid-template-columns: repeat(10, 1fr);
+    gap: 10px;
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 20px;
+}
+
+/* Responsive para móvil: 5 columnas */
+@media (max-width: 768px) {
+    #results-grid {
+        grid-template-columns: repeat(5, 1fr);
+        gap: 8px;
+        padding: 10px;
+    }
+}
+
+.result-hand {
+    background: #1e293b;
+    border-radius: 12px;
+    padding: 8px;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    aspect-ratio: 1 / 1.2;
+    /* Forma de carta */
+}
+
+.result-hand:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
+}
+
+/* RELLENO DE COLOR PARA ACIERTOS Y FALLOS */
+.result-hand.correct {
+    background: rgba(74, 222, 128, 0.15);
+    /* Fondo verde suave */
+    border: 2px solid #4ade80;
+    box-shadow: 0 0 12px rgba(74, 222, 128, 0.2);
+}
+
+.result-hand.incorrect {
+    background: rgba(248, 113, 113, 0.15);
+    /* Fondo rojo suave */
+    border: 2px solid #f87171;
+    box-shadow: 0 0 12px rgba(248, 113, 113, 0.2);
+}
+
+.result-hand .mini-cards {
+    display: flex;
+    gap: 3px;
+    justify-content: center;
+}
+
+.result-hand .mini-card {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 34px;
+    background: #fefefe;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.result-hand .mini-card[data-suit="hearts"],
+.result-hand .mini-card[data-suit="diamonds"] {
+    color: #dc2626;
+}
+
+.result-hand .result-icon {
+    font-size: 1.1rem;
+    margin-top: 2px;
+}
+
+#back-to-home {
+    background: var(--accent-orange);
+    color: white;
+    padding: 12px 28px;
+    border: none;
+    border-radius: 30px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 30px;
+}
