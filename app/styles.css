@@ -605,13 +605,30 @@ header p {
     box-shadow: var(--shadow);
 }
 
+/* Posiciones específicas de los asientos dentro del modal */
+#hand-detail-table .seat[data-position="BTN"] {
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+#hand-detail-table .seat[data-position="SB"] {
+    top: 15px;
+    left: 10%;
+}
+
+#hand-detail-table .seat[data-position="BB"] {
+    top: 15px;
+    right: 10%;
+}
+
 /* Asegurar que los asientos dentro del modal se posicionen bien */
 #hand-detail-table .seat {
     position: absolute;
-    width: clamp(100px, 18vw, 140px);
+    width: clamp(80px, 18vw, 130px);
     background: var(--seat-bg);
     border-radius: 12px;
-    padding: 10px;
+    padding: 8px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -651,32 +668,32 @@ header p {
 
 #hand-detail-table .position {
     font-weight: 700;
-    font-size: 0.85rem;
+    font-size: 0.75rem;
     color: var(--accent-orange);
 }
 
 #hand-detail-table .stack {
-    font-size: 0.9rem;
+    font-size: 0.75rem;
     color: #cbd5e1;
     background: rgba(0, 0, 0, 0.3);
-    padding: 4px 8px;
+    padding: 3px 6px;
     border-radius: 20px;
 }
 
 #hand-detail-table .cards {
     display: flex;
-    gap: 6px;
+    gap: 4px;
 }
 
 #hand-detail-table .card {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 38px;
-    height: 54px;
+    width: 28px;
+    height: 40px;
     background: var(--card-bg);
-    border-radius: 6px;
-    font-size: 1.2rem;
+    border-radius: 4px;
+    font-size: 0.9rem;
     font-weight: 700;
     color: var(--card-black);
 }
