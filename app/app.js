@@ -40,6 +40,7 @@ const handDetailModal = document.getElementById('hand-detail-modal');
 const handDetailTable = document.getElementById('hand-detail-table');
 const handDetailExplanation = document.getElementById('hand-detail-explanation');
 const closeHandDetailBtn = document.getElementById('close-hand-detail');
+const scenariosCounter = document.getElementById('scenarios-counter');
 
 const actionTypeToClass = {
     'fold': 'folded',
@@ -84,6 +85,12 @@ async function loadCloudStats() {
                     </div>
                 </div>
             `;
+        }
+        // Actualizar el contador de escenarios
+        if (scenariosCounter && cloudScenarios.length > 0) {
+            scenariosCounter.textContent = `📚 ${cloudScenarios.length} escenarios disponibles`;
+        } else if (scenariosCounter) {
+            scenariosCounter.textContent = `📚 Cargando escenarios...`;
         }
     }
 }
@@ -478,8 +485,8 @@ function openHandDetail(hand) {
 
 async function initApp() {
     loadHistory();
+    await loadScenariosFromCloud();   // <-- Primero cargar escenarios
     await loadCloudStats();
-    await loadScenariosFromCloud();
 
     homeScreen.classList.remove('hidden');
     practiceScreen.classList.add('hidden');
