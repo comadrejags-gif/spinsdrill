@@ -516,23 +516,42 @@ async function initApp() {
         handDetailModal.classList.add('hidden');
     };
 
-    // Dentro de initApp(), después de configurar los otros botones:
     const manageSubBtn = document.getElementById('manage-subscription');
     if (manageSubBtn) {
         manageSubBtn.onclick = async () => {
             try {
                 const { data: { session } } = await window.supabaseClient.auth.getSession();
+
+                if (!session || !session.access_token) {
+                    alert('Debes iniciar sesión para gestionar tu suscripción.');
+                    return;
+                }
+
                 const response = await fetch('https://hosacqvjlmvcbpdemmbs.supabase.co/functions/v1/create-portal-session', {
                     method: 'POST',
                     headers: {
-                        'Authorization': `Bearer ${session.access_token}`,
+                        'Authorization': 'Bearer ' + session.access_token,
                         'Content-Type': 'application/json'
-                    }
+                    },
+                    body: JSON.stringify({})
                 });
 
-                const { url } = await response.json();
-                if (url) {
-                    window.location.href = url; // Redirigir al portal de Stripe
+                // Verificar que la respuesta sea JSON antes de parsear
+                const contentType = response.headers.get('content-type');
+                if (!contentType || !contentType.includes('application/json')) {
+                    const text = await response.text();
+                    console.error('Respuesta no JSON:', text);
+                    alert('Error del servidor. Inténtalo de nuevo más tarde.');
+                    return;
+                }
+
+                const data = await response.json();
+
+                if (data.url) {
+                    window.location.href = data.url;
+                } else {
+                    console.error('No se recibió URL del portal:', data);
+                    alert('No se pudo abrir el portal. Inténtalo de nuevo.');
                 }
             } catch (error) {
                 console.error('Error abriendo el portal:', error);
