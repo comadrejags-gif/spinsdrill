@@ -380,8 +380,6 @@ async function endSession() {
     } catch (error) {
         console.error("No se pudo guardar en la nube, pero se guardó en local:", error);
     }
-
-    startSession();
 }
 
 function formatTime(sec) {
