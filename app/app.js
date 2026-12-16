@@ -515,4 +515,29 @@ async function initApp() {
     closeHandDetailBtn.onclick = () => {
         handDetailModal.classList.add('hidden');
     };
+
+    // Dentro de initApp(), después de configurar los otros botones:
+    const manageSubBtn = document.getElementById('manage-subscription');
+    if (manageSubBtn) {
+        manageSubBtn.onclick = async () => {
+            try {
+                const { data: { session } } = await window.supabaseClient.auth.getSession();
+                const response = await fetch('https://hosacqvjlmvcbpdemmbs.supabase.co/functions/v1/create-portal-session', {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${session.access_token}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                const { url } = await response.json();
+                if (url) {
+                    window.location.href = url; // Redirigir al portal de Stripe
+                }
+            } catch (error) {
+                console.error('Error abriendo el portal:', error);
+                alert('No se pudo abrir el portal de gestión. Inténtalo de nuevo.');
+            }
+        };
+    }
 }
