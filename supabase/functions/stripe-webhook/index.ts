@@ -33,6 +33,7 @@ export default {
       const session = event.data.object as Stripe.Checkout.Session
       
       // El email del cliente que pagó
+      const customerId = session.customer as string; // ID de cliente de Stripe
       const customerEmail = session.customer_details?.email
       
       // Stripe envía el ID del cliente, pero para tu caso, 
@@ -44,7 +45,7 @@ export default {
         // Actualizamos la tabla 'profiles' donde el email coincida
         const { error } = await ctx.supabaseAdmin
           .from('profiles')
-          .update({ subscription_status: 'active' }) // O 'trialing' si aún está en trial
+          .update({ subscription_status: 'active',stripe_customer_id: customerId }) // O 'trialing' si aún está en trial
           .eq('email', customerEmail)
 
         if (error) {
