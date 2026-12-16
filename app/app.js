@@ -13,7 +13,8 @@ let session = {
     incorrect: 0,
     timeout: 0,
     startTime: null,
-    endTime: null
+    endTime: null,
+    history: []
 };
 
 let sessionsHistory = []; // Se cargará desde localStorage
@@ -236,8 +237,16 @@ function resetTimer() {
 
 function handleTimeout() {
     session.timeout++;
+
+    // Guardar timeout en el historial
+    session.history.push({
+        scenario: currentScenario,
+        userAction: 'timeout',
+        correct: false
+    });
+
     feedbackDiv.innerHTML += '<p class="timeout">⏱️ Tiempo agotado. ¡Más rápido la próxima!</p>';
-    setTimeout(loadRandomScenario, 3000);
+    setTimeout(loadRandomScenario, 1500);
 }
 
 actionsDiv.addEventListener('click', (e) => {
@@ -249,6 +258,14 @@ actionsDiv.addEventListener('click', (e) => {
 function evaluateAction(action) {
     clearInterval(timerInterval);
     const isValid = currentScenario.validActions.includes(action);
+
+    // Guardar en el historial de la sesión
+    session.history.push({
+        scenario: currentScenario,
+        userAction: action,
+        correct: isValid
+    });
+
     const visualFeedback = document.getElementById('visual-feedback');
     const visualIcon = document.getElementById('visual-icon');
 
@@ -260,11 +277,9 @@ function evaluateAction(action) {
         visualIcon.textContent = '❌';
     }
 
-    // Mostrar el icono gigante
     visualFeedback.classList.remove('hidden');
     actionsDiv.classList.add('disabled');
 
-    // Ocultar el icono y mostrar el texto después de 1.5 segundos
     setTimeout(() => {
         visualFeedback.classList.add('hidden');
         if (isValid) {
@@ -274,7 +289,7 @@ function evaluateAction(action) {
         }
     }, 1500);
 
-    setTimeout(loadRandomScenario, 5000);
+    setTimeout(loadRandomScenario, 2000);
 }
 
 function handleUserAction(action) {
@@ -292,7 +307,8 @@ function startSession() {
         incorrect: 0,
         timeout: 0,
         startTime: new Date(),
-        endTime: null
+        endTime: null,
+        history: []
     };
 
     clearInterval(chronoInterval);
