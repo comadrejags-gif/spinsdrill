@@ -16,16 +16,13 @@
             <h1>Spins Drill</h1>
             <div id="streak-display"
                 style="font-size: 1.2rem; color: #f97316; margin: 10px 0; font-weight: bold; display: flex; align-items: center; justify-content: center; gap: 8px;">
-                <!-- Aquí se cargará la racha -->
             </div>
         </header>
-        <div id="stats-summary">
-            <!-- Aquí se cargarán las estadísticas con JS -->
-        </div>
+        <div id="stats-summary"></div>
         <button id="start-practice">Iniciar práctica</button>
     </div>
 
-    <!-- Pantalla de práctica (oculta inicialmente) -->
+    <!-- Pantalla de práctica -->
     <div id="practice-screen" class="hidden">
         <button id="end-practice">Terminar práctica</button>
 
@@ -35,9 +32,7 @@
                 <p>Entrenador preflop</p>
             </header>
 
-            <div id="table">
-                <!-- Los asientos se generan dinámicamente con JS -->
-            </div>
+            <div id="table"></div>
 
             <div id="timer">15</div>
             <div id="session-chrono"
@@ -57,6 +52,28 @@
             </div>
 
             <div id="feedback"></div>
+        </div>
+    </div>
+
+    <!-- NUEVA PANTALLA DE RESULTADOS -->
+    <div id="results-screen" class="hidden">
+        <div id="app">
+            <header>
+                <h1>Resumen de tu sesión</h1>
+                <p id="results-summary">Has acertado X de Y manos</p>
+            </header>
+            <div id="results-grid"></div>
+            <button id="back-to-home">Volver al inicio</button>
+        </div>
+    </div>
+
+    <!-- NUEVO MODAL DE DETALLE DE MANO -->
+    <div id="hand-detail-modal" class="modal hidden">
+        <div class="modal-content hand-detail-content">
+            <button id="close-hand-detail"
+                style="position: absolute; top: 10px; right: 10px; background: none; border: none; color: white; font-size: 1.5rem; cursor: pointer;">✕</button>
+            <div id="hand-detail-table"></div>
+            <div id="hand-detail-explanation"></div>
         </div>
     </div>
 
